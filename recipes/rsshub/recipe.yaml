@@ -1,0 +1,28 @@
+slug: rsshub
+name: RSSHub
+# docker-compose.yml from the repository, which the deploy docs give under
+# "Docker Compose Deployment (Recommended)", at the commit current on 2026-12-22.
+source: https://github.com/DIYgod/RSSHub/blob/10e13d176694c19411b253f4e130a940bf0ad005/docker-compose.yml
+readiness:
+  service: rsshub
+  port: 1200
+  path: /healthz      # lib/routes/healthz.ts; upstream's own healthcheck uses it too
+  status: 200
+  timeout_s: 600
+release:
+  service: rsshub
+  image: diygod/rsshub
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Three containers: RSSHub, Redis for caching, and Browserless (headless
+  Chromium) for feeds that need a browser. Upstream's file marks Browserless as
+  optional but includes it by default, and says it uses more disk and memory.
+
+  Measured idle, with no feeds requested.
+
+  All three services have a 30 s healthcheck interval in upstream's file, and the
+  harness waits for them, so startup time cannot be much below 30 s.

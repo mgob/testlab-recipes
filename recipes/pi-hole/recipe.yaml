@@ -1,0 +1,28 @@
+slug: pi-hole
+name: Pi-hole
+# The compose example in the Docker Pi-hole README ("Quick Start"), unchanged
+# apart from the pin.
+source: https://github.com/pi-hole/docker-pi-hole/blob/0528566b0a83dc5ca57f62a0cad7b41840ccaaab/README.md#L41-L79
+readiness:
+  service: pihole
+  port: 80
+  # Pi-hole FTL src/api/api.c and api/docs/content/specs/info.yaml: GET
+  # /api/info/login needs no session and returns 200.
+  path: /api/info/login
+  status: 200
+release:
+  service: pihole
+  image: pihole/pihole
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream defaults kept, including the example web password
+  "correct horse battery staple", the published DNS and HTTPS ports and the
+  extra capabilities. The recipe publishes host port 53, so nothing else on the
+  worker may listen there (a local DNS stub such as systemd-resolved would).
+
+  No clients send DNS queries during the run, so this is an idle resolver. The
+  image has its own healthcheck, and the harness waits for it.

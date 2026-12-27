@@ -1,0 +1,16 @@
+# Modified by Test Lab from https://github.com/siyuan-note/siyuan/blob/b490d02338e40b2e3b48f92120b0db8f63d99c82/README.md#L257-L270
+# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+version: "3.9"
+services:
+  main:
+    image: b3log/siyuan:latest@sha256:2fec11cb76d476a25cec446e5267e0bb39de5fef43a87c893d35ed5fa8ab0589
+    command: ['serve', '--workspace=/siyuan/workspace/', '--accessAuthCode=${AuthCode:?Set AuthCode}']
+    ports:
+      - 6806:6806
+    volumes:
+      - ./workspace:/siyuan/workspace
+    restart: unless-stopped
+    environment:
+      - TZ=${YOUR_TIME_ZONE}    # A list of time zone identifiers can be found at https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+      - PUID=${YOUR_USER_PUID}  # Customize user ID
+      - PGID=${YOUR_USER_PGID}  # Customize group ID

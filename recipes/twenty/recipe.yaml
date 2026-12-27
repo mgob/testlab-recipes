@@ -1,0 +1,36 @@
+slug: twenty
+name: Twenty
+# The Compose file used by the self-hosting docs, at release twenty/v2.74.0.
+source: https://github.com/twentyhq/twenty/blob/2dd25c552250cb10018005e0199ed7568fd0d41c/packages/twenty-docker/docker-compose.yml
+readiness:
+  service: server
+  port: 3000
+  path: /healthz      # health.controller.ts in twenty-server; upstream's own healthcheck uses it too
+  status: 200
+  timeout_s: 900
+release:
+  service: server
+  image: twentycrm/twenty
+  tag: latest
+changes:
+  - change: "Set ENCRYPTION_KEY to a fixed placeholder"
+    reason: "Upstream has no default and asks the user to generate one; this is a throwaway test value"
+  - change: "Added start_period: 600s to the server's healthcheck"
+    reason: "Upstream's check gives up after about 100 s. On the lab's 2 vCPU worker the first start was still setting up the database then, so docker compose up failed. The server still counts as healthy as soon as the check passes"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+  - change: "Wrote the server and worker image tag as latest instead of ${TAG:-latest}"
+    reason: "Same tag as upstream's default and .env.example; a literal tag can be pinned and updated by the pin tool"
+needs: []
+env:
+  # SERVER_URL and STORAGE_TYPE are the values in upstream's .env.example.
+  SERVER_URL: http://localhost:3000
+  STORAGE_TYPE: local
+  ENCRYPTION_KEY: testlab-not-a-secret-0000000000000000
+notes: |
+  Four containers: the server, a background worker, PostgreSQL and Redis.
+
+  latest was the same image as v2.74.0 on Docker Hub on 2026-12-22.
+
+  The Postgres password is the Compose file's default. Variables that upstream
+  leaves empty (S3 storage, legacy keys) are left empty.

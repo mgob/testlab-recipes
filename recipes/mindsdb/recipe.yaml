@@ -1,0 +1,38 @@
+slug: mindsdb
+name: MindsDB
+# The "docker run" command in the Quick start of the query engine's README.
+source: https://github.com/mindsdb/engine/blob/46da384e58cbecf6237a3e4a178aafcf462d1375/README.md#L58-L63
+readiness:
+  service: mindsdb
+  port: 47334
+  path: /api/status     # mindsdb/api/http/namespaces/default.py; also the image's own HEALTHCHECK
+  status: 200
+  timeout_s: 600
+release:
+  service: mindsdb
+  image: mindsdb/mindsdb
+  tag: latest
+changes:
+  - change: Translated the documented docker run command to Compose
+    reason: The README documents docker run only
+  - change: Wrote the image tag out as latest
+    reason: Upstream gives no tag, which means latest
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  This is the MindsDB query engine, now kept in the mindsdb/engine repository.
+  The project's main repository has moved on to MindsHub, a different product
+  that has no published container image and is not what is measured here.
+
+  latest was the same image as v26.1.0 when pinned (2026-12-22); it was last
+  pushed on 2026-04-23.
+
+  Measured with no data sources, models or API keys. Upstream's command mounts
+  no volume, so data stays inside the container.
+
+  The repository also has a docker-compose.yml. It is a development stack that
+  mounts the source tree, so it is not used.
+
+  The image's healthcheck runs every 30 s, and the harness waits for it to
+  pass, so the startup time includes that wait.

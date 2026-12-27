@@ -1,0 +1,13 @@
+# Modified by Test Lab from https://github.com/dani-garcia/vaultwarden/blob/d181d2a2c5dcf0cb705194266463c32cd6fd56ee/README.md#L97-L111
+# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vw.domain.tld"
+    volumes:
+      - ./vw-data/:/data/
+    ports:
+      - 127.0.0.1:8000:80

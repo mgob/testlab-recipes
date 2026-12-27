@@ -1,0 +1,25 @@
+# Modified by Test Lab from https://gitea.com/gitea/docs/src/commit/1509a4d7c4845d59ffb1b5dee087e89a995a2653/versioned_docs/version-28/installation/with-docker.md
+# Upstream licence: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+networks:
+  gitea:
+    external: false
+
+services:
+  server:
+    image: docker.gitea.com/gitea:28.5.0@sha256:619803f3608fee9d3689e7747343f09ca341230a0c32122740802609b097fa3d
+    container_name: gitea
+    restart: always
+    networks:
+      - gitea
+    volumes:
+      - ./gitea:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "3000:3000"
+      - "222:22"
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - GITEA__security__SECRET_KEY=${GITEA_SECRET_KEY}
+      - GITEA__security__INSTALL_LOCK=true

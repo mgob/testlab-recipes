@@ -1,0 +1,11 @@
+# Modified by Test Lab from https://github.com/mindsdb/engine/blob/46da384e58cbecf6237a3e4a178aafcf462d1375/README.md#L58-L63
+# Upstream licence: Elastic-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  mindsdb:
+    image: mindsdb/mindsdb:latest@sha256:163011c09299a95c97ce2e1b9f157683b3538c5b9167ddc258b95ac256c806bb
+    container_name: mindsdb_container
+    environment:
+      - MINDSDB_APIS=http,mysql
+    ports:
+      - "47334:47334"
+      - "47335:47335"

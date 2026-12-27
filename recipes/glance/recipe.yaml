@@ -1,0 +1,32 @@
+slug: glance
+name: Glance
+# The project's Compose template, the install method the README marks as
+# recommended. The config files inlined in compose.yaml are from the same commit.
+source: https://github.com/glanceapp/docker-compose-template/blob/1b0af54f831f26bc01873514a52be3d393665e06/root/docker-compose.yml
+readiness:
+  service: glance
+  port: 8080
+  path: /api/healthz  # internal/glance/glance.go (v0.8.8): always 200 once the server is up
+  status: 200
+release:
+  service: glance
+  image: glanceapp/glance
+  tag: latest
+changes:
+  - change: Wrote the image tag out as latest
+    reason: Upstream names no tag, which means latest; the release watcher needs a literal tag
+  - change: "Replaced the ./config and ./assets bind mounts with inline configs holding the template's config/glance.yml and config/home.yml, unchanged ($ is written $$ for Compose), and assets/user.css"
+    reason: The worker receives only compose.yaml and .env
+  - change: "assets/user.css holds a single newline instead of being empty"
+    reason: To avoid relying on Compose accepting an inline config with empty content
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  The dashboard is the template's example page: RSS, Hacker News, Reddit,
+  YouTube, weather, markets and similar widgets. Glance fetches their data from
+  the internet when someone opens the page, not at startup
+  (internal/glance/glance.go). Nobody opens it during a run, so the numbers are
+  for the server before it has loaded any widget data.
+
+  latest was the same digest as v0.8.8 on Docker Hub when pinned (2026-12-22).

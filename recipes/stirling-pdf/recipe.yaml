@@ -1,0 +1,36 @@
+slug: stirling-pdf
+name: Stirling-PDF
+# The "Docker Compose" quick start on the "Install with Docker" page
+# (docs.stirlingpdf.com/Server/Install/Docker), from the docs repository.
+source: https://github.com/Stirling-Tools/Stirling-Tools.github.io/blob/1bd02efbe39bab65058fb82fb7b784a0b3ca51ad/docs/Server/Install/Docker.md#L20-L34
+readiness:
+  service: stirling-pdf
+  port: 8080
+  path: /api/v1/info/status   # MetricsController.java, GET /status; the image's own HEALTHCHECK uses it
+  status: 200
+  timeout_s: 600              # Java app; the image's healthcheck allows a 120 s start period
+release:
+  service: stirling-pdf
+  image: docker.stirlingpdf.com/stirlingtools/stirling-pdf
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream's example sets mem_limit: 4g, and it is kept. The image sizes the
+  Java heap from the memory limit it sees (scripts/init-without-ocr.sh), so the
+  numbers belong to that setting.
+
+  This is the standard image (latest), not latest-fat or latest-ultra-lite.
+  Login is on by default and no user has completed the setup wizard.
+
+  The image's healthcheck runs every 30 s with a 120 s start period, and the
+  harness waits for it, so startup time is rounded up to that schedule.
+
+  docker.stirlingpdf.com hands requests on to Docker Hub. It was rate limited
+  when this recipe was pinned, so the digest was read from the same repository
+  and tag on Docker Hub, where upstream also publishes the image. latest was
+  3.6.2 at that time.
+
+  Data lives in bind mounts under ./stirling-data, not in named volumes.

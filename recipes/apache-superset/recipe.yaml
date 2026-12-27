@@ -1,0 +1,71 @@
+slug: apache-superset
+name: Apache Superset
+# The file the quickstart runs, docker-compose-image-tag.yml, at release tag
+# 6.1.0 (the quickstart says to check out the latest release tag).
+source: https://github.com/apache/superset/blob/c83fb2bb1dcfac41ac51bcebd82471f4a7180d18/docker-compose-image-tag.yml
+readiness:
+  service: superset
+  port: 8088
+  path: /health      # superset/views/health.py: returns "OK"
+  status: 200
+  timeout_s: 1800    # first start installs Python packages, migrates the database and loads example data
+release:
+  service: superset
+  image: apachesuperset.docker.scarf.sh/apache/superset
+  tag: 6.1.0-dev
+changes:
+  - change: "Replaced ${TAG:-latest-dev} with 6.1.0-dev in the Superset image"
+    reason: "The docs say to set TAG to the release being run, with the -dev suffix because only those images include the PostgreSQL driver; latest-dev is not a release"
+  - change: "Removed the bind mounts of ./docker and ./superset-core from the four Superset services"
+    reason: "They mount a checkout of the repository, which the worker does not have. The image has its own superset-core and its own copies of the two startup scripts used here, which are identical to those at the 6.1.0 tag"
+  - change: "Added docker/pythonpath_dev/superset_config.py as an inline config, unchanged"
+    reason: "It is the one file used from ./docker that the image does not contain"
+  - change: "Replaced the bind mount of docker/docker-entrypoint-initdb.d with its two scripts as inline configs, unchanged"
+    reason: The worker receives only compose.yaml and .env
+  - change: "Moved docker/.env into .env, with the same values, and removed the optional docker/.env-local entries"
+    reason: The worker receives only compose.yaml and .env
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  PYTHONUNBUFFERED: "1"
+  COMPOSE_PROJECT_NAME: "superset"
+  DEV_MODE: "true"
+  DATABASE_DB: "superset"
+  DATABASE_HOST: "db"
+  DATABASE_PASSWORD: "superset"
+  DATABASE_USER: "superset"
+  EXAMPLES_DB: "examples"
+  EXAMPLES_HOST: "db"
+  EXAMPLES_USER: "examples"
+  EXAMPLES_PASSWORD: "examples"
+  EXAMPLES_PORT: "5432"
+  DATABASE_PORT: "5432"
+  DATABASE_DIALECT: "postgresql"
+  POSTGRES_DB: "superset"
+  POSTGRES_USER: "superset"
+  POSTGRES_PASSWORD: "superset"
+  PYTHONPATH: "/app/pythonpath:/app/docker/pythonpath_dev"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  FLASK_DEBUG: "true"
+  SUPERSET_LOG_LEVEL: "info"
+  SUPERSET_APP_ROOT: "/"
+  SUPERSET_ENV: "development"
+  SUPERSET_LOAD_EXAMPLES: "yes"
+  CYPRESS_CONFIG: "false"
+  SUPERSET_PORT: "8088"
+  MAPBOX_API_KEY: ""
+  SUPERSET_SECRET_KEY: "TEST_NON_DEV_SECRET"
+  ENABLE_PLAYWRIGHT: "false"
+  PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+  BUILD_SUPERSET_FRONTEND_IN_DOCKER: "true"
+notes: |
+  The project says this Compose setup is for trying Superset out and does not
+  support it for production. It is the install the quickstart gives.
+
+  Upstream's settings are kept, including DEV_MODE=true, FLASK_DEBUG=true and
+  SUPERSET_LOAD_EXAMPLES=yes. As a result the Superset containers install
+  Python packages from the internet at startup, and the setup container loads
+  example dashboards before the web server starts. Startup time includes all of
+  that. The -dev image is also larger than the plain release image.

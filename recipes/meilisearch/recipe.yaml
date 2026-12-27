@@ -1,0 +1,32 @@
+slug: meilisearch
+name: MeiliSearch
+# "Run Meilisearch with Docker" in the docs. Upstream documents docker run, not
+# Compose; compose.yaml is that command, option for option.
+source: https://github.com/meilisearch/documentation/blob/b8ad5a31456b2e65e30a9a799362df05113d4eb7/resources/self_hosting/getting_started/docker.mdx#L33-L36
+readiness:
+  service: meilisearch
+  port: 7700
+  path: /health       # documented health endpoint (GET /health)
+  status: 200
+release:
+  service: meilisearch
+  image: getmeili/meilisearch
+  tag: latest
+changes:
+  - change: "Translated the documented docker run command to Compose (-it became stdin_open and tty, $(pwd)/meili_data became ./meili_data)"
+    reason: "The self-hosting docs give a docker run command and no Compose file"
+  - change: "Dropped --rm"
+    reason: "It only removes the container on exit and has no Compose equivalent; the harness removes the stack"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured with no indexes and no documents. Memory use grows with what is
+  indexed, so these numbers are for the empty server only.
+
+  No master key is set, as in the documented command, so it runs in
+  Meilisearch's development mode.
+
+  Data lives in a bind mount, not a named volume.
+
+  latest resolved to 1.60.2 when pinned (2026-12-22).

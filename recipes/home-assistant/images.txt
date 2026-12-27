@@ -1,0 +1,1 @@
+homeassistant: ghcr.io/home-assistant/home-assistant:stable@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae

@@ -1,0 +1,47 @@
+slug: puter
+name: Puter
+# The project's full-stack compose file. The config and .env values are the ones
+# its installer (install.sh, same commit) writes with default settings.
+source: https://github.com/HeyPuter/puter/blob/6be802162ab1fe091a61c2cc80539594d8f7483d/docker-compose.yml
+readiness:
+  service: caddy      # the only service that publishes a port; it forwards to puter
+  port: 80
+  # src/backend/controllers/system/SystemController.js: 200 when Puter's health
+  # checks pass, 503 otherwise. server.ts accepts this path on any Host.
+  path: /healthcheck
+  status: 200
+  timeout_s: 600
+release:
+  service: puter
+  image: ghcr.io/heyputer/puter
+  tag: main
+changes:
+  - change: "Inlined caddy/Caddyfile as a Compose config in place of its bind mount"
+    reason: "The worker receives only compose.yaml and .env"
+  - change: "Inlined puter/config/config.json as a Compose config in place of the ./puter/config bind mount, in puter and puter-smtp"
+    reason: "The worker receives only compose.yaml and .env; the content is what install.sh writes with its default settings, with the generated secrets read from .env"
+  - change: "Added a one-shot data-dirs service, which dynamo and s3 wait for"
+    reason: "install.sh makes the data directories writable before starting the stack, because some containers run as non-root users; the service runs the same mkdir and chmod and then exits, so it is not measured"
+  - change: "Set the secrets install.sh would generate to placeholders in .env"
+    reason: "The installer creates random values; fixed fake ones keep runs the same"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  HTTP_PORT: "80"
+  MARIADB_ROOT_PASSWORD: testlab-not-a-secret-0000000000000000
+  MARIADB_DATABASE: puter
+  MARIADB_USER: puter
+  MARIADB_PASSWORD: testlab-not-a-secret-0000000000000000
+  S3_ACCESS_KEY: puter
+  S3_SECRET_KEY: testlab-not-a-secret-0000000000000000
+  S3_BUCKET: puter-local
+  JWT_SECRET: testlab-not-a-secret-0000000000000000
+  JWT_SECRET_V2: testlab-not-a-secret-0000000000000000
+  URL_SIGNATURE_SECRET: testlab-not-a-secret-0000000000000000
+notes: |
+  The default stack is Puter with Caddy, Valkey, MariaDB, DynamoDB Local and
+  RustFS. The optional ai (Ollama) and smtp profiles are off, as upstream ships
+  them, so no AI model is involved.
+
+  Upstream follows the main tag, which is a rolling build and not a release.

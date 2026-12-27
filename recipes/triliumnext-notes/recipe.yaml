@@ -1,0 +1,30 @@
+slug: triliumnext-notes
+name: TriliumNext Notes
+# docker-compose.yml in the project repository, the file the "Using Docker" page
+# of the user guide tells you to download.
+source: https://github.com/TriliumNext/Trilium/blob/b47fde7e9c613f91fabc0faa062dab2b544e2479/docker-compose.yml
+readiness:
+  service: trilium
+  port: 8080
+  # apps/server/src/routes/routes.ts (v0.108.1): GET /api/health-check returns
+  # {"status":"ok"} with no login and before first-time setup.
+  path: /api/health-check
+  status: 200
+release:
+  service: trilium
+  image: triliumnext/trilium
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream defaults kept: latest, SQLite in ./trilium-data (a bind mount Docker
+  creates on first start) and the /etc/localtime mount.
+
+  latest was the same digest as v0.108.1 on Docker Hub when pinned (2026-12-22).
+
+  Nobody completes the first-run setup page, so this is a server with no notes
+  document created yet, not one in use.
+
+  The image has its own healthcheck, and the harness waits for it.

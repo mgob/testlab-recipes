@@ -1,0 +1,32 @@
+slug: siyuan
+name: SiYuan
+# The "Docker Compose" example in the project README.
+source: https://github.com/siyuan-note/siyuan/blob/b490d02338e40b2e3b48f92120b0db8f63d99c82/README.md#L257-L270
+readiness:
+  service: main
+  port: 6806
+  path: /api/system/version   # kernel/api/router.go: GET, no login check on the route
+  status: 200
+release:
+  service: main
+  image: b3log/siyuan
+  tag: latest
+changes:
+  - change: "Workspace bind mount moved from /siyuan/workspace on the host to ./workspace"
+    reason: "The worker reset does not delete host paths outside the project directory, so a second run would start with the first run's data"
+  - change: "Set AuthCode to a placeholder in .env"
+    reason: "Upstream requires a lock screen password and gives no default"
+  - change: "Set YOUR_TIME_ZONE to Etc/UTC, YOUR_USER_PUID and YOUR_USER_PGID to 1000 in .env"
+    reason: "Upstream leaves these for the user to fill in; 1000 is its documented default"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  AuthCode: testlab-not-a-secret-0000000000000000
+  YOUR_TIME_ZONE: Etc/UTC
+  YOUR_USER_PUID: "1000"
+  YOUR_USER_PGID: "1000"
+notes: |
+  The workspace is empty. The kernel starts its web server before it has
+  finished opening its database (kernel/cli/cmd/serve.go), so the startup time
+  is when the server first answers, not when loading has finished.

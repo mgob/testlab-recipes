@@ -1,0 +1,32 @@
+slug: metabase
+name: Metabase
+# "Example Docker compose YAML file" in the project's Docker docs, at release v0.65.11.
+source: https://github.com/metabase/metabase/blob/313a6f7ec455234f5882bbec3706b07365df4ea1/docs/installation-and-operation/running-metabase-on-docker.md#example-docker-compose-yaml-file
+readiness:
+  service: metabase
+  port: 3000
+  path: /api/health   # src/metabase/server/routes.clj: 503 while initializing, 200 once up with the database reachable
+  status: 200
+  timeout_s: 900
+release:
+  service: metabase
+  image: metabase/metabase
+  tag: v0.65.11
+changes:
+  - change: "Replaced the docs template variable in the image tag (v0.{{ page.latest_release }}) with v0.65.11"
+    reason: "It is filled in when the docs site is built; v0.65.11 is what the published page showed on 2026-12-22"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Metabase with PostgreSQL, as in upstream's Compose example. The same page
+  starts with a single-container docker run that uses an embedded H2 database;
+  upstream says to use a database such as Postgres for production. That
+  single-container setup is not what is measured here.
+
+  Upstream describes this Compose file as an example for trying Metabase out.
+
+  Postgres data is in a bind mount (./pg_data), not a named volume.
+
+  The Compose file has a healthcheck every 15 s, and the harness waits for it, so
+  startup time is rounded up to the next check.

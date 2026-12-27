@@ -1,0 +1,42 @@
+slug: tooljet
+name: ToolJet
+# "Deploying ToolJet using Docker Compose", with in-built PostgreSQL, in the
+# current docs (docs.tooljet.com/docs/setup/docker, version 4.0.0-LTS). The docs
+# download this file from an S3 bucket, so there is no commit to pin; the copy
+# used was last modified 2025-11-12. deploy/docker/docker-compose-db.yaml in the
+# repository is a different, older setup that the current docs do not use.
+source: https://tooljet-deployments.s3.us-west-1.amazonaws.com/docker/docker-compose-db.yaml
+readiness:
+  service: tooljet
+  port: 80
+  path: /api/health    # server/src/modules/app/controller.ts; upstream's Kubernetes manifests probe it too
+  status: 200
+  timeout_s: 900       # first boot creates the databases and runs all migrations
+release:
+  service: tooljet
+  image: tooljet/tooljet
+  tag: ee-lts-latest
+changes:
+  - change: "Project name \"Tooljet app\" became tooljet-app"
+    reason: "Compose project names allow only lowercase letters, digits, dashes and underscores"
+  - change: "The named volume postgres, bound to ${PWD}/postgres_data, became the bind mount ./postgres_data"
+    reason: "Same directory. The volume form needs the directory to exist (upstream's docs run mkdir first), and the worker starts without it; Docker creates it for a bind mount"
+  - change: "LOCKBOX_MASTER_KEY, SECRET_KEY_BASE, PGRST_JWT_SECRET, PG_PASS, TOOLJET_DB_PASS and PGRST_DB_URI set to fixed fake values"
+    reason: "Upstream's internal.sh generates random ones; LOCKBOX_MASTER_KEY has to be 64 hex characters"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+# docker/.env.internal.example from the same bucket (last modified 2025-12-04),
+# as internal.sh fills it in.
+notes: |
+  The documented Compose file uses the Enterprise Edition image, run here
+  without a licence. The Community Edition image is a separate one and is not
+  what is measured.
+
+  The tooljet container also runs Redis and PostgREST inside it, so its figures
+  cover three programs, not one. PostgreSQL has its own container.
+
+  Data lives in a bind mount, not a named volume. No account or app has been
+  created.
+
+  ee-lts-latest resolved to 4.0.16-lts when pinned (2026-12-22).

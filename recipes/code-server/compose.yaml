@@ -1,0 +1,17 @@
+# Modified by Test Lab from https://github.com/coder/code-server/blob/751866207549b7ba49ae5a9145fb56ae07bf2ea7/docs/install.md#L269-L288
+# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  code-server:
+    image: codercom/code-server:latest@sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea
+    container_name: code-server
+    stdin_open: true
+    tty: true
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./.local:/home/coder/.local
+      - ./.config:/home/coder/.config
+      - ./project:/home/coder/project
+    user: "0:0"
+    environment:
+      - DOCKER_USER=root

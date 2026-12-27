@@ -1,0 +1,13 @@
+# Modified by Test Lab from https://github.com/ollama/ollama/blob/4594b8afa0b82a8ba7eccb87d53c16a7a65ef0af/docs/docker.mdx
+# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  ollama:
+    image: ollama/ollama:latest@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+    container_name: ollama
+    ports:
+      - 11434:11434
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:

@@ -1,0 +1,55 @@
+slug: rocket.chat
+name: Rocket.Chat
+# The official Compose repository. This is the documented smaller command, for
+# setups without the monitoring stack and Traefik:
+#   docker compose -f compose.database.yml -f compose.yml -f compose.nats.yml up -d
+# (docs.rocket.chat/docs/deploy-with-docker-docker-compose, step 4). All three
+# files are at this commit.
+source: https://github.com/RocketChat/rocketchat-compose/blob/967a4d3a8a7dd8be1836067f447a60cb10f86b00/compose.yml
+readiness:
+  service: rocketchat
+  port: 3000
+  path: /health       # apps/meteor/server/routes/health.ts at tag 8.0.1; upstream's Traefik config checks it too
+  status: 200
+  timeout_s: 900
+release:
+  service: rocketchat
+  image: registry.rocket.chat/rocketchat/rocket.chat
+  tag: 8.0.1
+changes:
+  - change: "Used compose.database.yml, compose.yml and compose.nats.yml, without compose.monitoring.yml, compose.traefik.yml and docker.yml"
+    reason: "The docs' first command includes them, but monitoring mounts more than a dozen config and dashboard files that the worker does not receive. The docs give this exact smaller command as an option. docker.yml only adds to the monitoring stack and a Rocket.Chat healthcheck, and cannot be used without the monitoring file"
+  - change: "Put the services of the three files into one compose.yaml"
+    reason: "The worker receives a single file; no service is defined in more than one of them"
+  - change: "Wrote out the image names and tags that upstream builds from variables with defaults"
+    reason: "Images are pinned by digest; the values are upstream's defaults"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+# The lines of upstream's .env.example that these three files use, unchanged.
+env:
+  REG_TOKEN: ""
+  ROOT_URL: http://localhost
+  RELEASE: 8.0.1
+  MONGODB_BIND_IP: 127.0.0.1
+  MONGODB_PORT_NUMBER: 27017
+  NATS_PORT_NUMBER: 4222
+  NATS_BIND_IP: 127.0.0.1
+  ROCKETCHAT_LICENSE: ""
+notes: |
+  This is not upstream's full recommended stack. That one adds Traefik,
+  Prometheus, Grafana, Loki, a log collector and node-exporter, and will use
+  more than what is shown here.
+
+  The version is 8.0.1, the default in upstream's Compose repository. It is
+  older than the current Rocket.Chat release, and because the tag is exact, the
+  release watcher sees nothing new until the recipe is updated.
+
+  registry.rocket.chat hands requests on to Docker Hub. It was rate limited when
+  this recipe was pinned, so the digest of the Rocket.Chat image was read from
+  rocketchat/rocket.chat:8.0.1 on Docker Hub.
+
+  Included as upstream ships them: MongoDB as a single-node replica set, NATS,
+  and a metrics exporter for each. Two MongoDB helper containers run once at
+  first start and exit. Measured before the setup wizard, with no workspace
+  registered and no users.

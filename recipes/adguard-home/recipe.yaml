@@ -1,0 +1,36 @@
+slug: adguard-home
+name: AdGuard Home
+# The "Create and run the container" command in the Docker page of AdGuard's
+# knowledge base, which the project wiki names as the current instructions.
+source: https://github.com/AdguardTeam/KnowledgeBaseDNS/blob/53b79931e1923dc491ad16c66b57b0c0a7a2f37a/docs/adguard-home/docker.md#L28-L47
+readiness:
+  service: adguardhome
+  port: 3000
+  # internal/home/web.go (v1.0.3): on first launch /install.html serves the
+  # setup wizard; every other page redirects to it.
+  path: /install.html
+  status: 200
+release:
+  service: adguardhome
+  image: adguard/adguardhome
+  tag: latest
+changes:
+  - change: Translated the documented docker run command to Compose, option for option
+    reason: Upstream publishes no Compose file for AdGuard Home
+  - change: Wrote the image tag out as latest
+    reason: Upstream names no tag, which means latest; the release watcher needs a literal tag
+  - change: "Replaced the example host paths /my/own/workdir and /my/own/confdir with ./workdir and ./confdir"
+    reason: Upstream says to use your own directories; these stay inside the project directory
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  This measures AdGuard Home waiting at its first-run setup wizard. Until
+  someone completes the wizard it does not start its DNS server
+  (internal/home/home.go), so no DNS filtering is included in the numbers. An
+  instance in use does more than this.
+
+  Upstream's published ports are kept, including DNS (53), DHCP (67 and 68) and
+  the debugging port (6060). Nothing else on the worker may use them.
+
+  latest was the same digest as v1.0.3 on Docker Hub when pinned (2026-12-22).

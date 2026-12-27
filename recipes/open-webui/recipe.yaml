@@ -1,0 +1,32 @@
+slug: open-webui
+name: Open WebUI
+# The "Docker Compose" tab of the project's Quick Start docs, at the commit that
+# was current on 2026-12-22. The open-webui repository also has a
+# docker-compose.yaml, but that one builds the image and adds Ollama; the docs
+# and the README both describe this single container.
+source: https://github.com/open-webui/docs/blob/8a70b20bd230dce1d2c06b9ee630533693a54fbe/docs/getting-started/quick-start/tab-docker/DockerCompose.md
+readiness:
+  service: open-webui
+  port: 3000
+  path: /health       # backend/open_webui/main.py: GET /health; the image's HEALTHCHECK uses it too
+  status: 200
+  timeout_s: 900
+release:
+  service: open-webui
+  image: ghcr.io/open-webui/open-webui
+  tag: main
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured with no model and no model server. Ollama is a separate install and
+  is not part of this file, so the numbers do not include it.
+
+  The standard :main image is used, which upstream recommends. It bundles
+  speech-to-text and embedding models; upstream also offers a smaller :slim image.
+
+  WEBUI_SECRET_KEY keeps the placeholder from the docs ("your-secret-key").
+
+  The image defines a HEALTHCHECK with Docker's default 30 s interval, and the
+  harness waits for it, so startup time cannot be much below 30 s.

@@ -1,0 +1,44 @@
+slug: _baseline
+name: Worker baseline (empty stack)
+# No upstream app. The image is the Docker official BusyBox image; the musl
+# variant is a single static binary.
+source: https://hub.docker.com/_/busybox
+readiness:
+  service: baseline
+  port: 8080
+  path: /
+  status: 200
+release:
+  service: baseline
+  image: busybox
+  tag: 1.38.0-musl
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Purpose: run the full job sequence (reset, pull, up, readiness, settle,
+  sample, collect, teardown) with as close to nothing as the recipe format
+  allows, so that a run's egress DNS log gives the worker's own baseline
+  lookups and its samples give the floor of one trivial container. The
+  "minus the worker's own baseline lookups" in the measurement spec uses this.
+
+  Why httpd and not `sleep` or a pause container: the format requires an HTTP
+  readiness check on a published port (the worker GETs
+  http://127.0.0.1:<port><path>). A container that only sleeps cannot pass it.
+  BusyBox httpd is the smallest thing that can: one static process, no
+  config, no DNS, typically a few hundred KiB of memory. Readiness here means
+  "the container is up and serving", which is all a baseline needs. The
+  command writes a one-line index.html so GET / returns 200 rather than
+  relying on httpd's 404 for an empty directory.
+
+  stop_signal: SIGKILL because httpd runs as PID 1 with no SIGTERM handler,
+  so `docker compose down` would otherwise wait the full 10 s grace period and
+  stretch the teardown (and the egress window) for no reason. Nothing is
+  written that needs a clean shutdown.
+
+  The tag is a fixed version, not latest, so the baseline only changes when
+  the worker template does. The release watcher may still bump it.
+
+  The slug starts with "_" to mark it as internal: not a catalog app, never
+  published as one. Pinned with `python -m labharness.recipes pin`.

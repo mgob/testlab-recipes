@@ -1,0 +1,28 @@
+slug: umami
+name: Umami
+# docker-compose.yml in the project repository, which the README's "Installing
+# with Docker" section runs, at the commit that was current on 2026-12-22.
+source: https://github.com/umami-software/umami/blob/71b7be542490e6b7b342e4cf6873af592fbc1833/docker-compose.yml
+readiness:
+  service: umami
+  port: 3000
+  path: /api/heartbeat   # src/app/api/heartbeat/route.ts; also the endpoint upstream's healthcheck uses
+  status: 200
+release:
+  service: umami
+  image: ghcr.io/umami-software/umami
+  tag: latest
+changes:
+  - change: Set APP_SECRET to a fixed, fake value
+    reason: Upstream's file refuses to start without it and gives no default
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  APP_SECRET: testlab-not-a-secret-0000000000000000
+notes: |
+  Upstream defaults kept: PostgreSQL 15 in its own container, and the
+  placeholder TWO_FACTOR_ENCRYPTION_KEY. That placeholder is not a valid key,
+  so two-factor login is unavailable; it is optional.
+
+  Measured with no websites added and no traffic being recorded.

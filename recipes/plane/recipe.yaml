@@ -1,0 +1,89 @@
+slug: plane
+name: Plane
+# The Compose file attached to the v1.5.3 release, which is the file Plane's
+# installer (deployments/cli/community/install.sh) downloads.
+source: https://github.com/makeplane/plane/releases/download/v1.5.3/docker-compose.yml
+readiness:
+  service: proxy
+  port: 80
+  path: /api/instances/   # apps/api/plane/license/api/views/instance.py: no login needed, reads the database
+  status: 200
+  timeout_s: 900          # the API waits for the first database migration
+release:
+  service: api
+  image: makeplane/plane-backend
+  tag: v1.5.3
+changes:
+  - change: "Replaced ${APP_RELEASE:-v1.5.3} with v1.5.3 in the image names, and left APP_RELEASE out of env"
+    reason: An image pinned by digest cannot take its tag from a variable; this is the file's own default
+  - change: Set env to the values in the release's variables.env, with WEB_URL and CORS_ALLOWED_ORIGINS written out as http://localhost
+    reason: The installer passes that file to Compose; the worker only gets .env
+  - change: Set SECRET_KEY, LIVE_SERVER_SECRET_KEY, AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY to fixed fake values
+    reason: The installer generates random ones on a fresh install; these have the same lengths
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  APP_DOMAIN: "localhost"
+  WEB_REPLICAS: "1"
+  SPACE_REPLICAS: "1"
+  ADMIN_REPLICAS: "1"
+  API_REPLICAS: "1"
+  WORKER_REPLICAS: "1"
+  BEAT_WORKER_REPLICAS: "1"
+  LIVE_REPLICAS: "1"
+  LISTEN_HTTP_PORT: "80"
+  LISTEN_HTTPS_PORT: "443"
+  WEB_URL: "http://localhost"
+  DEBUG: "0"
+  CORS_ALLOWED_ORIGINS: "http://localhost"
+  API_BASE_URL: "http://api:8000"
+  PGHOST: "plane-db"
+  PGDATABASE: "plane"
+  POSTGRES_USER: "plane"
+  POSTGRES_PASSWORD: "plane"
+  POSTGRES_DB: "plane"
+  POSTGRES_PORT: "5432"
+  PGDATA: "/var/lib/postgresql/data"
+  DATABASE_URL: ""
+  REDIS_HOST: "plane-redis"
+  REDIS_PORT: "6379"
+  REDIS_URL: ""
+  REDIS_SSL_CERT_REQS: "required"
+  REDIS_SSL_CA_CERTS: ""
+  RABBITMQ_HOST: "plane-mq"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: "plane"
+  RABBITMQ_PASSWORD: "plane"
+  RABBITMQ_VHOST: "plane"
+  AMQP_URL: ""
+  CERT_ACME_CA: "https://acme-v02.api.letsencrypt.org/directory"
+  TRUSTED_PROXIES: "0.0.0.0/0"
+  SITE_ADDRESS: ":80"
+  CERT_EMAIL: ""
+  CERT_ACME_DNS: ""
+  SECRET_KEY: "testlab-not-a-secret-00000000000000000000000000000"
+  USE_MINIO: "1"
+  AWS_REGION: ""
+  AWS_ACCESS_KEY_ID: "testlab-not-a-secret"
+  AWS_SECRET_ACCESS_KEY: "testlab-not-a-secret-0000000000000000000"
+  AWS_S3_ENDPOINT_URL: "http://plane-minio:9000"
+  AWS_S3_BUCKET_NAME: "uploads"
+  FILE_SIZE_LIMIT: "5242880"
+  GUNICORN_WORKERS: "1"
+  MINIO_ENDPOINT_SSL: "0"
+  API_KEY_RATE_LIMIT: "60/minute"
+  AUTHENTICATION_RATE_LIMIT: "10/minute"
+  WEB_ASSET_RATE_LIMIT: "3000"
+  ADMIN_ASSET_RATE_LIMIT: "3000"
+  NUM_PROXIES: ""
+  LIVE_SERVER_SECRET_KEY: "testlab-not-a-secret-00000000000000000000000000000"
+  WEBHOOK_ALLOWED_IPS: ""
+  WEBHOOK_ALLOWED_HOSTS: ""
+notes: |
+  This is the Community edition with everything upstream's file starts:
+  PostgreSQL, Valkey, RabbitMQ, an S3-compatible object store, the proxy and
+  the Plane services. The migrator container runs once and exits, so it is not
+  part of the idle figure.
+
+  Measured before the first admin account or workspace is created.

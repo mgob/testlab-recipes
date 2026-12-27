@@ -1,0 +1,81 @@
+slug: novu
+name: Novu
+# "Deploy with Docker" in the docs: setup.sh downloads this file and
+# .env.example from docker/community, fills in three secrets and starts it.
+# This is the commit that set the images to 3.21.0, not the newest one: the
+# current file names 3.22.0, which was not on ghcr.io on 2026-12-22 (HTTP 404).
+source: https://github.com/novuhq/novu/blob/1c25608a9642868a71b9e5627b1d628f67d66b5a/docker/community/docker-compose.yml
+readiness:
+  service: dashboard       # starts last: it waits for api and worker to be healthy
+  port: 4000
+  path: /                  # same check as the dashboard healthcheck in upstream's file
+  status: 200
+  timeout_s: 900
+release:
+  service: api
+  image: ghcr.io/novuhq/novu/api
+  tag: 3.21.0
+changes:
+  - change: "JWT_SECRET, STORE_ENCRYPTION_KEY and NOVU_SECRET_KEY set to fixed fake values"
+    reason: "Upstream leaves them empty and setup.sh generates random ones; STORE_ENCRYPTION_KEY must be exactly 32 characters"
+  - change: "Wrote out the nested variables of .env.example (HOST_NAME and the MongoDB login inside other values)"
+    reason: "The harness writes .env values literally; the results are the same"
+  - change: "Left out HOST_NAME and REDIS_SKIP_VERSION_CHECK from .env.example"
+    reason: "docker-compose.yml does not use them"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+# docker/community/.env.example at the same commit, apart from the changes above.
+env:
+  JWT_SECRET: testlab-not-a-secret-0000000000000000000000000000000000000000000
+  SUBSCRIBER_WIDGET_JWT_EXPIRATION_TIME: 15d
+  NOVU_TOKEN_SIGNING_KEYS: ""
+  STORE_ENCRYPTION_KEY: testlab-not-a-secret-00000000000
+  NOVU_SECRET_KEY: testlab-not-a-secret-0000000000000000000000000000000000000000000
+  NODE_ENV: local
+  MONGO_MAX_POOL_SIZE: 10
+  MONGO_MIN_POOL_SIZE: 5
+  MONGO_INITDB_ROOT_USERNAME: root
+  MONGO_INITDB_ROOT_PASSWORD: secret
+  MONGO_URL: mongodb://root:secret@mongodb:27017/novu-db?authSource=admin
+  MONGO_AUTO_CREATE_INDEXES: true
+  REDIS_HOST: redis
+  REDIS_PASSWORD: ""
+  REDIS_CACHE_SERVICE_HOST: ""
+  S3_LOCAL_STACK: http://localhost:4566
+  S3_BUCKET_NAME: novu-local
+  S3_REGION: us-east-1
+  AWS_ACCESS_KEY_ID: test
+  AWS_SECRET_ACCESS_KEY: test
+  API_PORT: 3000
+  REDIS_PORT: 6379
+  REDIS_CACHE_SERVICE_PORT: 6379
+  WS_PORT: 3002
+  WORKER_PORT: 3004
+  VITE_API_HOSTNAME: http://localhost:3000
+  VITE_WEBSOCKET_HOSTNAME: http://localhost:3002
+  API_ROOT_URL: http://localhost:3000
+  FRONT_BASE_URL: http://localhost:(4000|4200)
+  IS_API_IDEMPOTENCY_ENABLED: false
+  IS_API_RATE_LIMITING_ENABLED: false
+  IS_NEW_MESSAGES_API_RESPONSE_ENABLED: true
+  IS_V2_ENABLED: true
+  IS_SELF_HOSTED: true
+  IS_EMAIL_INLINE_CSS_DISABLED: false
+  IS_USE_MERGED_DIGEST_ID_ENABLED: false
+  SENTRY_DSN: ""
+  NEW_RELIC_ENABLED: false
+  NEW_RELIC_APP_NAME: NEW_RELIC_APP_NAME
+  NEW_RELIC_LICENSE_KEY: NEW_RELIC_LICENSE_KEY
+  BROADCAST_QUEUE_CHUNK_SIZE: 100
+  MULTICAST_QUEUE_CHUNK_SIZE: 100
+notes: |
+  Six containers: api, worker, ws, dashboard, MongoDB and Redis. The storage
+  settings point at a LocalStack address that upstream's Compose file does not
+  start. Upstream says only triggers with attachments need it.
+
+  Upstream pins an exact version (3.21.0 here), so the release watcher sees nothing
+  new until the recipe is updated from upstream's file.
+
+  Services start in sequence behind healthchecks, so startup time includes
+  waiting for those checks. Measured with no account and no workflows.

@@ -1,0 +1,34 @@
+slug: home-assistant
+name: Home Assistant
+# The "Docker compose" example on the Home Assistant Container install page.
+# The page includes this file; the image name comes from the site's _config.yml
+# (installation.container) and the tag from the include's default, "stable".
+source: https://github.com/home-assistant/home-assistant.io/blob/52f2a2ccd9fadfad64511792780a7ff7aedc5d44/source/_includes/installation/container/compose.md
+readiness:
+  service: homeassistant
+  port: 8123            # host networking; SERVER_PORT in homeassistant/const.py
+  path: /manifest.json  # homeassistant/components/frontend/__init__.py, ManifestJSONView: no login needed
+  status: 200
+  timeout_s: 600
+release:
+  service: homeassistant
+  image: ghcr.io/home-assistant/home-assistant
+  tag: stable
+changes:
+  - change: Filled in the image name and tag that the docs site renders into the example
+    reason: "The source file holds template variables: site.installation.container and the default tag, stable"
+  - change: Replaced the /PATH_TO_YOUR_CONFIG placeholder with ./config
+    reason: The docs ask you to put your own folder here; Docker creates this one empty on first start
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured as a fresh install before onboarding: no account, devices or
+  integrations beyond the ones Home Assistant sets up by itself. A real home
+  adds to this.
+
+  Upstream runs the container privileged and on the host network, and mounts
+  /run/dbus from the host for Bluetooth. All three are kept. This is the
+  container install, which does not include the Supervisor or apps (add-ons).
+
+  The example's time zone, Europe/Amsterdam, is kept.

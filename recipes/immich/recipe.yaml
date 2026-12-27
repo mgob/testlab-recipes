@@ -1,0 +1,41 @@
+slug: immich
+name: Immich
+# docker/docker-compose.yml at the commit tagged v4.0.1, identical to the
+# docker-compose.yml attached to that release, which is what the install guide
+# (docs/docs/install/docker-compose.mdx) tells users to download.
+source: https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/docker/docker-compose.yml
+readiness:
+  service: immich-server
+  port: 2283
+  path: /api/server/ping   # server/src/controllers/server.controller.ts; also what the image's healthcheck calls
+  status: 200
+  timeout_s: 900           # first boot initialises PostgreSQL and runs all migrations
+release:
+  service: immich-server
+  image: ghcr.io/immich-app/immich-server
+  tag: v4                  # IMMICH_VERSION in upstream's example.env
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; upstream already pins valkey"
+  - change: Wrote the tag v4 in place of ${IMMICH_VERSION:-release} for the two Immich images
+    reason: "v4 is what upstream's example.env sets, and the release watcher can only follow a literal tag"
+needs: []
+# docker/example.env from the same release, unchanged.
+env:
+  UPLOAD_LOCATION: ./library
+  DB_DATA_LOCATION: ./postgres
+  IMMICH_VERSION: v4
+  DB_PASSWORD: postgres
+  DB_USERNAME: postgres
+  DB_DATABASE_NAME: immich
+notes: |
+  Upstream defaults kept: server, machine learning, Valkey and PostgreSQL. The
+  library is empty and no machine learning model has been loaded.
+
+  v4 was the same image as v4.0.1 when pinned (2026-12-22).
+
+  Upstream's requirements page asks for at least 6 GB of RAM and recommends
+  8 GB. The worker has 8 GB.
+
+  The photo library, cache and database are bind mounts inside the project dir,
+  so Docker volume figures do not include them.

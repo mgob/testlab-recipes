@@ -1,0 +1,29 @@
+slug: code-server
+name: code-server
+# The "docker run" command in the Docker section of the install docs.
+source: https://github.com/coder/code-server/blob/751866207549b7ba49ae5a9145fb56ae07bf2ea7/docs/install.md#L269-L288
+readiness:
+  service: code-server
+  port: 8080
+  path: /healthz        # docs/FAQ.md, "What is the healthz endpoint?"; needs no login
+  status: 200
+release:
+  service: code-server
+  image: codercom/code-server
+  tag: latest
+changes:
+  - change: Translated the documented docker run command to Compose
+    reason: Upstream documents docker run only; -it became stdin_open and tty
+  - change: "Replaced the $HOME/.local, $HOME/.config and $PWD mounts with ./.local, ./.config and ./project"
+    reason: The worker has no user home or project to mount; Docker creates these folders empty
+  - change: "Set the user to 0:0 and DOCKER_USER to root, in place of $(id -u):$(id -g) and $USER"
+    reason: Compose cannot run those commands, and the folders Docker creates belong to root, so another user could not write to them
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured with no browser connected. The editor's extension host and
+  terminals start when someone opens a workspace, so use adds to this.
+
+  The container runs as root here because the mounted folders belong to root.
+  Someone following the docs from a normal account would run it as that account.

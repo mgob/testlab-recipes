@@ -1,0 +1,24 @@
+slug: traefik
+name: Traefik
+# The Compose file in "Getting Started with Docker and Traefik", at release v3.8.3.
+source: https://github.com/traefik/traefik/blob/c2f95b0c01003af5c1807f2fe7d1ab75948b8de0/docs/content/getting-started/docker.md#L36-L48
+readiness:
+  service: traefik
+  port: 8080
+  path: /api/version  # pkg/version/version.go: GET /api/version, served on 8080 because of --api.insecure=true
+  status: 200
+release:
+  service: traefik
+  image: traefik
+  tag: v3.8
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Traefik alone, with the dashboard on and no application behind it. The guide's
+  separate whoami sample app is not included. The numbers are for an idle proxy
+  with no routes to user services and no traffic.
+
+  Upstream's file mounts the Docker socket and turns on the unauthenticated
+  dashboard (--api.insecure=true), which the guide marks as development use only.

@@ -1,0 +1,34 @@
+slug: photoprism
+name: PhotoPrism
+# The Docker Compose example for Linux/AMD64, at release 261029-963b58c50. It is
+# identical to https://dl.photoprism.app/docker/compose.yaml, which the setup
+# docs tell users to download, as served on 2026-12-22.
+source: https://github.com/photoprism/photoprism/blob/963b58c5034a45010b3944841f2bcc2e289abadd/setup/docker/compose.yaml
+readiness:
+  service: photoprism
+  port: 2342
+  path: /api/v1/status   # internal/api/status.go: 200 when the server is operational
+  status: 200
+  timeout_s: 600
+release:
+  service: photoprism
+  image: photoprism/photoprism
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+  - change: "Removed the ollama, open-webui and watchtower services"
+    reason: "Upstream puts them behind optional profiles, so a plain 'docker compose up -d' never starts them; the harness downloads every image in the file, which would count theirs in PhotoPrism's disk use"
+needs: []
+notes: |
+  Two containers: PhotoPrism and MariaDB. Upstream's file also offers Ollama, Open
+  WebUI and Watchtower behind optional profiles; they are not part of this run.
+
+  Measured idle with an empty photo library. Upstream warns that indexing large
+  files can temporarily need much more memory.
+
+  MariaDB is started with upstream's 512 MB buffer pool setting.
+
+  Photos are read from ~/Pictures on the host, as in upstream's file; Docker
+  creates it empty. The database and PhotoPrism's storage are bind mounts in the
+  project directory, not named volumes.

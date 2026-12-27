@@ -1,0 +1,40 @@
+slug: directus
+name: Directus
+# "Docker Compose Examples" in the self-hosting docs (Postgres, Redis, Directus,
+# local files).
+source: https://github.com/directus/docs/blob/fe67e74fbc25ed6daed4e14bc5f5250bbeba5ace/content/self-hosting/3.deploying.md#L48-L112
+readiness:
+  service: directus
+  port: 8055
+  # The same docs page, "Health Checks", and api/src/app.ts (v12.8.0): GET
+  # /server/ping returns "pong" without a login.
+  path: /server/ping
+  status: 200
+  timeout_s: 600      # first boot installs the database tables and runs all migrations
+release:
+  service: directus
+  image: directus/directus
+  tag: "12.8.0"
+changes:
+  - change: "Replaced the image tag placeholder REPLACE_WITH_VERSION with 12.8.0"
+    reason: Upstream leaves the version to the reader; 12.8.0 is the version its docs use elsewhere and was also latest on 2026-12-22
+  - change: "Replaced the ADMIN_EMAIL placeholder REPLACE_WITH_YOUR_EMAIL with admin@example.com"
+    reason: Directus rejects an admin email that is not a valid address during first boot; this is the address its docs use in other examples
+  - change: "Replaced localhost with 127.0.0.1 in the Directus health check"
+    reason: "Inside the container localhost can mean the IPv6 address, where Directus does not listen by default. In three runs the check never reached Directus, while it answered over IPv4"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Directus' docs have two Compose examples. The getting-started one uses SQLite
+  and is marked "Not for production", so this recipe uses the one from the
+  self-hosting pages, with Postgres (PostGIS image) and Redis.
+
+  The other placeholders (SECRET, ADMIN_PASSWORD, PUBLIC_URL) are kept as
+  upstream wrote them. Directus logs a warning about the short SECRET.
+
+  The image runs as a non-root user, and Docker creates ./uploads owned by
+  root, so Directus is expected to warn that it cannot write uploads. That does
+  not stop it from starting, and nothing is uploaded during a run.
+
+  No license key is set, so this is the free core tier.

@@ -1,0 +1,26 @@
+slug: odoo
+name: Odoo
+# "The simplest compose.yaml" in the README of the Docker Official Image, which
+# Odoo S.A. maintains (github.com/odoo/docker). Unchanged apart from the pin.
+source: https://github.com/docker-library/docs/blob/10036889f039c7f58e510790e7ce614cc533f160/odoo/README.md#L158-L170
+readiness:
+  service: web
+  port: 8069
+  path: /web/health   # odoo 17.0 addons/web/controllers/home.py: auth='none', returns 200
+  status: 200
+release:
+  service: web
+  image: odoo
+  tag: "17.0"
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream's example uses Odoo 17.0, so the recipe does too. The official image
+  is now built for 18.0, 19.0 and 20.0 only, and the 17.0 tag was last updated
+  in September 2026.
+
+  Odoo creates its database and installs apps from a setup page on first visit.
+  The run does not do that, so it measures the server waiting for setup, with
+  no Odoo database and no business apps installed.

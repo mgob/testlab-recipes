@@ -1,0 +1,30 @@
+slug: appsmith
+name: Appsmith
+# The Community edition Compose file that the Appsmith docs publish.
+source: https://github.com/appsmithorg/appsmith-docs/blob/0d233ef72f22eebfe0ecdfc04784682d5ce26e37/website/static/files/community-edition/docker-compose.yml
+readiness:
+  service: appsmith
+  port: 80
+  path: /api/v1/health  # backend health route used by the image's scripts; Caddy proxies /api/* to the backend
+  status: 200
+  timeout_s: 900        # the docs say the first start can take up to 5 minutes
+release:
+  service: appsmith
+  image: index.docker.io/appsmith/appsmith-ce
+  tag: latest
+changes:
+  - change: Wrote the image tag out as latest
+    reason: Upstream gives no tag, which means latest
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  This is the open-source Community edition. The docs' install page shows the
+  Commercial edition (appsmith-ee) first and says to swap the image name for
+  the Community edition.
+
+  One container holds everything, including MongoDB, Redis and PostgreSQL.
+  Upstream says to plan for a host with at least 8 GB of RAM, which is the size
+  of the worker.
+
+  latest was the same image as v2.8.3 when pinned (2026-12-22).

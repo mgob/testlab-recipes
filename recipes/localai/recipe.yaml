@@ -1,0 +1,25 @@
+slug: localai
+name: LocalAI
+# The file the "Containers" install page tells users to download. The copy at
+# https://localai.io/install/docker-compose.yaml was identical on 2026-12-22.
+source: https://github.com/mudler/LocalAI/blob/b3c8a2eceb37ef5ab0f41b2bb00c75c9a09fdf9f/docker-compose.yaml
+readiness:
+  service: localai
+  port: 8080
+  path: /readyz            # core/http/routes/health.go: 503 while starting up, then 200
+  status: 200
+  timeout_s: 600
+release:
+  service: localai
+  image: localai/localai
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured with no model and no backend installed, on the CPU image. This is the
+  server on its own. Running a model needs far more memory, and how much depends
+  on the model.
+
+  latest was the same image as v5.3.0 when pinned (2026-12-22).

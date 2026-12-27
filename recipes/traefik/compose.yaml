@@ -1,0 +1,15 @@
+# Modified by Test Lab from https://github.com/traefik/traefik/blob/c2f95b0c01003af5c1807f2fe7d1ab75948b8de0/docs/content/getting-started/docker.md#L36-L48
+# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# docker-compose.yml
+services:
+  traefik:
+    image: traefik:v3.8@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock

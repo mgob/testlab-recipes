@@ -1,0 +1,20 @@
+# Modified by Test Lab from https://github.com/docker-library/docs/blob/10036889f039c7f58e510790e7ce614cc533f160/caddy/content.md#L128
+# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  caddy:
+    image: caddy:latest@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./site:/srv
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

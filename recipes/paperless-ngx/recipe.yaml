@@ -1,0 +1,40 @@
+slug: paperless-ngx
+name: Paperless-ngx
+# docs/setup.md, "Docker Compose Install": pick a file from docker/compose. The
+# docs recommend PostgreSQL for new installations, and the install script
+# defaults to it, without Tika.
+source: https://github.com/paperless-ngx/paperless-ngx/blob/af44a00277e43df512029852ea04cf02e1a59819/docker/compose/docker-compose.postgres.yml
+readiness:
+  service: webserver
+  port: 8000
+  path: /accounts/login/   # src/paperless/urls.py; "/" redirects here. The first-install forward to signup is done in JavaScript, so the status stays 200
+  status: 200
+  timeout_s: 600           # first boot runs all database migrations
+release:
+  service: webserver
+  image: ghcr.io/paperless-ngx/paperless-ngx
+  tag: latest
+changes:
+  - change: "env_file: docker-compose.env became env_file: .env"
+    reason: "The worker receives only compose.yaml and .env; the one active line of docker-compose.env is set through env"
+  - change: "PAPERLESS_SECRET_KEY set to a fixed fake value instead of change-me"
+    reason: "Paperless refuses to start while the key is change-me (src/paperless/settings/__init__.py)"
+  - change: "Left out COMPOSE_PROJECT_NAME=paperless from upstream's .env"
+    reason: "The harness sets the project name itself"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  PAPERLESS_SECRET_KEY: testlab-not-a-secret-0000000000000000
+notes: |
+  This is upstream's PostgreSQL variant without Tika and Gotenberg, so Office
+  documents are not covered. Upstream also publishes SQLite and MariaDB
+  variants, and versions of each with Tika.
+
+  Measured with no documents and no user account. OCR of incoming documents is
+  the heavy part of this app and is not in the idle numbers.
+
+  The image's healthcheck runs every 30 s, and the harness waits for it, so
+  startup time is rounded up to that schedule.
+
+  latest resolved to 3.6.3 when pinned (2026-12-22).

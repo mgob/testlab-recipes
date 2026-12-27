@@ -1,0 +1,56 @@
+slug: hoppscotch-community-edition
+name: Hoppscotch Community Edition
+# docker-compose.yml from the repository, at release 2026.11.1.
+source: https://github.com/hoppscotch/hoppscotch/blob/f690151d3f262c97305f87ddf141c6c39699b21e/docker-compose.yml
+readiness:
+  service: hoppscotch-aio
+  port: 3170
+  path: /ping         # backend app.controller.ts; the image's healthcheck.sh checks it too, with ports 3000 and 3100
+  status: 200
+  timeout_s: 600
+release:
+  service: hoppscotch-aio
+  image: hoppscotch/hoppscotch
+  tag: latest
+changes:
+  - change: "Replaced build: with image: hoppscotch/hoppscotch:latest for hoppscotch-aio and hoppscotch/hoppscotch-backend:latest for hoppscotch-migrate"
+    reason: "The worker cannot build from source; these are the project's published images for the same build targets (aio and backend)"
+  - change: "Set COMPOSE_PROFILES=default in .env"
+    reason: "Same as upstream's recommended 'docker compose --profile default up'; the harness runs plain 'docker compose up -d'"
+  - change: "Removed the services that are not in the default profile (hoppscotch-backend, hoppscotch-app, hoppscotch-sh-admin, hoppscotch-aio-no-db and the three hoppscotch-old-* services)"
+    reason: "They never start with the default profile, and their build: sections are not allowed in a recipe"
+  - change: "Replaced the hoppscotch-aio image's healthcheck with one that runs the same script but wants the first pass to hold for 15 seconds"
+    reason: "Hoppscotch restarts itself about 5 seconds after its first start, once it has saved its settings. The image's check passes before that, so measuring began too early and the restart failed the run"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  COMPOSE_PROFILES: default
+  # The rest is upstream's .env.example at the same commit, comments removed.
+  DATABASE_URL: postgresql://postgres:testpass@hoppscotch-db:5432/hoppscotch
+  DATA_ENCRYPTION_KEY: data encryption key with 32 char
+  WHITELISTED_ORIGINS: http://localhost:3170,http://localhost:3000,http://localhost:3100,app://localhost_3200,app://hoppscotch
+  PROXY_APP_URL: https://proxy.hoppscotch.io
+  TRUST_PROXY: "false"
+  VITE_BASE_URL: http://localhost:3000
+  VITE_SHORTCODE_BASE_URL: http://localhost:3000
+  VITE_ADMIN_URL: http://localhost:3100
+  VITE_BACKEND_GQL_URL: http://localhost:3170/graphql
+  VITE_BACKEND_WS_URL: ws://localhost:3170/graphql
+  VITE_BACKEND_API_URL: http://localhost:3170/v1
+  VITE_APP_TOS_LINK: https://docs.hoppscotch.io/support/terms
+  VITE_APP_PRIVACY_POLICY_LINK: https://docs.hoppscotch.io/support/privacy
+  VITE_PROXYSCOTCH_ACCESS_TOKEN: ""
+  ENABLE_SUBPATH_BASED_ACCESS: "false"
+notes: |
+  Upstream's recommended setup: one all-in-one container (web app, admin
+  dashboard and backend) plus PostgreSQL. A third container runs the database
+  migrations once and exits, so it is not in the memory figures; its image is
+  counted in disk use.
+
+  Startup time includes the restart Hoppscotch makes on its first start and the
+  15 seconds the healthcheck waits to be sure it is over.
+
+  The encryption key and database password are upstream's example values.
+
+  latest was the same image as 2026.11.1 on Docker Hub on 2026-12-22.

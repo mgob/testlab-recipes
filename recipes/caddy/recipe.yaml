@@ -1,0 +1,31 @@
+slug: caddy
+name: Caddy
+# The "Docker Compose example" in the Docker Official Image documentation,
+# which the Caddy project maintains (github.com/caddyserver/caddy-docker).
+source: https://github.com/docker-library/docs/blob/10036889f039c7f58e510790e7ce614cc533f160/caddy/content.md#L128
+readiness:
+  service: caddy
+  port: 80
+  path: /             # default Caddyfile: file server on :80 over /usr/share/caddy, which holds the welcome index.html (caddy-docker 2.11/alpine/Dockerfile)
+  status: 200
+release:
+  service: caddy
+  image: caddy
+  tag: latest
+changes:
+  - change: "Set the image tag to latest (upstream: caddy:<version>)"
+    reason: "Upstream leaves the version for the reader to fill in; the basic docker run example on the same page uses the image with no tag, which is latest"
+  - change: "Removed the volume $PWD/conf:/etc/caddy"
+    reason: "It expects a Caddyfile written by the user. Mounted empty, it would hide the image's default Caddyfile and Caddy would have no config to start with"
+  - change: "Wrote $PWD/site as ./site"
+    reason: "Same directory; does not depend on the PWD variable of the calling process"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Caddy is measured with the default config in the image: it serves a static
+  welcome page on port 80. There are no sites, no TLS certificates and no
+  reverse proxying, so a real setup will use more.
+
+  ./site is mounted at /srv as upstream has it, but the default config does not
+  serve it. Port 443 is published but nothing listens on it with this config.

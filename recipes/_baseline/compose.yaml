@@ -1,0 +1,13 @@
+# Baseline stack: one static BusyBox httpd serving a one-line file. Not an app.
+# Used to measure what the worker itself costs (OS + Docker, DNS lookups made
+# while no app is running) so app runs can be read against it. See recipe.yaml.
+services:
+  baseline:
+    image: busybox:1.38.0-musl@sha256:80e38f9a1b39188b8bdb28879178edb322a4402b081a9aedda1924609decd6f6
+    command:
+      - sh
+      - -c
+      - mkdir -p /www && echo ok > /www/index.html && exec httpd -f -p 8080 -h /www
+    ports:
+      - 127.0.0.1:8080:8080
+    stop_signal: SIGKILL

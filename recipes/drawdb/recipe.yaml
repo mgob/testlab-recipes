@@ -1,0 +1,28 @@
+slug: drawdb
+name: drawDB
+# The "docker run" command for the published image in the README, "Docker Build".
+source: https://github.com/drawdb-io/drawdb/blob/a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef/README.md?plain=1#L56
+readiness:
+  service: drawdb
+  port: 3000
+  path: /                  # static index.html served by nginx (Dockerfile); there is no health endpoint
+  status: 200
+release:
+  service: drawdb
+  image: ghcr.io/drawdb-io/drawdb
+  tag: latest
+changes:
+  - change: Translated the README's docker run command to Compose
+    reason: "The repository's own compose.yml is a development setup: it mounts a source checkout into a Node image and runs npm install and the dev server, so it cannot run without the source"
+  - change: Left out VITE_BACKEND_URL
+    reason: The README's value is a placeholder for a separate sharing server, which it says is optional unless you need to share files
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  drawDB runs in the browser. The container is nginx serving static files, so
+  the numbers here say nothing about memory used in the browser tab.
+
+  Sharing needs the separate drawdb-server, which is not part of this recipe.
+
+  latest was the same image as v1.9.0 when pinned (2026-12-22).

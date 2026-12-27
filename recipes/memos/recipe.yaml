@@ -1,0 +1,25 @@
+slug: memos
+name: Memos
+# "Basic setup" on the Docker Compose page of the docs
+# (usememos.com/docs/deploy/docker-compose), from the website repository.
+source: https://github.com/usememos/dotcom/blob/9a0cea70db2cf5de1c1093ba6b398cf1dcd51cb3/content/docs/deploy/docker-compose.mdx#L11-L23
+readiness:
+  service: memos
+  port: 5230
+  path: /healthz      # server/server.go: GET /healthz, pings the database
+  status: 200
+release:
+  service: memos
+  image: neosmemo/memos
+  tag: stable
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream defaults kept: SQLite in ./data and the placeholder
+  MEMOS_INSTANCE_URL "https://memos.example.com". No account has been created.
+
+  Data lives in a bind mount, not a named volume.
+
+  stable resolved to 26.11.3 when pinned (2026-12-22).

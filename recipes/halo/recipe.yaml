@@ -1,0 +1,30 @@
+slug: halo
+name: Halo
+# "Halo + PostgreSQL (recommended)" in the project's Docker Compose guide.
+source: https://github.com/halo-dev/docs/blob/ac36295ef99205ca0f013b65a699eb5804411555/docs/guide/install/docker-compose.mdx?plain=1#L50-L101
+readiness:
+  service: halo
+  port: 8090
+  path: /actuator/health/readiness   # upstream's own healthcheck uses this path
+  status: 200
+  timeout_s: 600
+release:
+  service: halo
+  image: registry.fit2cloud.com/halo/halo
+  tag: "2.28"
+changes:
+  - change: "Image halo/halo-pro changed to halo/halo"
+    reason: "The guide's example uses the paid edition and says to replace halo-pro with halo for the open source community edition, which is the app in the catalog"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream's example sets the Java heap to a fixed 256 MB
+  (JVM_OPTS=-Xmx256m -Xms256m). That is kept, and it shapes the memory figure.
+
+  The image comes from the project's own registry, as in the guide. When pinned
+  it had the same digest as halohub/halo:2.28 on Docker Hub, which was 2.28.1.
+
+  First-visit setup is not done, so no site or theme content is loaded.
+  Upstream's healthcheck runs every 30 s and the harness waits for it, so the
+  startup time can be set by that schedule and not by the app.

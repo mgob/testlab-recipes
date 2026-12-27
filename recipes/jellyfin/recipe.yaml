@@ -1,0 +1,38 @@
+slug: jellyfin
+name: Jellyfin
+# The Docker Compose example on the project's container install page
+# (https://jellyfin.org/docs/general/installation/container).
+source: https://github.com/jellyfin/jellyfin.org/blob/8df89c131848fbe4f38171ef6275d97baedc59a3/docs/general/installation/_container-docker-compose.md?plain=1#L5-L37
+readiness:
+  service: jellyfin
+  port: 8096
+  # Jellyfin.Api/Controllers/SystemController.cs. Not /health: the temporary
+  # server that runs during startup (Jellyfin.Server/ServerSetupApp/SetupServer.cs)
+  # reports "Degraded" there, which ASP.NET Core answers with 200 by default. That
+  # server answers 503 for /System/Ping.
+  path: /System/Ping
+  status: 200
+release:
+  service: jellyfin
+  image: jellyfin/jellyfin
+  tag: latest
+changes:
+  - change: "Removed the user: uid:gid line and its comment"
+    reason: It is a placeholder that does not start as written; the install page says to leave it out to use the default user
+  - change: Replaced the /path/to/... placeholders with folders inside the project directory
+    reason: The placeholders are not real paths
+  - change: Added create_host_path to the media and font mounts
+    reason: These bind mounts fail if the folder is missing, and the worker starts with an empty project directory
+  - change: Wrote the image tag latest explicitly
+    reason: Upstream gives no tag, which means latest; the pin and release watcher need it spelled out
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured before the setup wizard has been completed, with empty media folders
+  and nothing playing. Library scans and transcoding are not covered.
+
+  No hardware acceleration is configured. The example.com autodiscovery address
+  is upstream's placeholder.
+
+  latest was the same image as 12.4 when pinned (2026-12-22).

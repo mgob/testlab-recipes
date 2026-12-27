@@ -1,0 +1,31 @@
+slug: penpot
+name: Penpot
+# The file the self-hosting guide tells you to download, docker/images/docker-compose.yaml
+# on the main branch, at the commit that was current on 2026-12-22.
+source: https://github.com/penpot/penpot/blob/9d5155e3864a4e043924d93ddd8518fc38e1ab7f/docker/images/docker-compose.yaml
+readiness:
+  service: penpot-frontend
+  port: 9001
+  path: /readyz      # proxied by the frontend's nginx to the backend, which queries the database
+  status: 200
+  timeout_s: 600     # the backend migrates the database on first start
+release:
+  service: penpot-backend
+  image: penpotapp/backend
+  tag: "2.18"
+changes:
+  - change: "Replaced ${PENPOT_VERSION:-2.18} with its default, 2.18, in the five Penpot images"
+    reason: A digest pin needs a literal tag
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream's file runs eight containers and all are kept, including the admin
+  console, the MCP server, the exporter and Mailpit, which catches outgoing
+  mail until a real mail server is configured.
+
+  Upstream's file defaults to 2.18 although 2.20.0 has been released. The
+  recipe follows the file. The 2.18 tag was 2.18.7 when pinned (2026-12-22).
+
+  Upstream's default telemetry setting (on) and placeholder secret key are
+  kept. Measured with no users or design files.

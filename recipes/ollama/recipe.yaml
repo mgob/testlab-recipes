@@ -1,0 +1,28 @@
+slug: ollama
+name: Ollama
+# "CPU only" in the project's Docker docs, at the commit that was current on
+# 2026-12-22. Upstream documents `docker run` only; there is no Compose file.
+source: https://github.com/ollama/ollama/blob/4594b8afa0b82a8ba7eccb87d53c16a7a65ef0af/docs/docker.mdx
+readiness:
+  service: ollama
+  port: 11434
+  path: /api/version   # server/routes.go: GET /api/version returns 200 with the version as JSON
+  status: 200
+release:
+  service: ollama
+  image: ollama/ollama
+  tag: latest
+changes:
+  - change: "Translated upstream's `docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama` to Compose, option for option"
+    reason: Upstream documents only docker run, and the harness runs Compose files
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured with no model pulled or loaded, so this is the idle server only.
+  Running a model needs memory on top of this, set mostly by the size of the
+  model.
+
+  CPU only: the worker has no GPU, and this is the command upstream gives for
+  that case. The image is the same one used with Nvidia GPUs and includes GPU
+  libraries, which count towards its size.

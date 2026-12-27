@@ -1,0 +1,58 @@
+slug: mattermost
+name: Mattermost
+# docker-compose.yml plus docker-compose.without-nginx.yml, the "without the
+# included NGINX" option in the Docker install guide, with values from env.example.
+# All three are from the commit that was current on 2026-12-22.
+source: https://github.com/mattermost/docker/blob/7ead5a1af03ee3641302386b85faf2c8580b4296/docker-compose.yml
+readiness:
+  service: mattermost
+  port: 8065
+  path: /api/v4/system/ping   # server/channels/api4/system.go
+  status: 200
+release:
+  service: mattermost
+  image: mattermost/mattermost-enterprise-edition
+  tag: 11.7.0
+changes:
+  - change: "Merged the ports from docker-compose.without-nginx.yml into the main file"
+    reason: "The guide passes both files with -f; the worker receives a single Compose file"
+  - change: "Replaced the image variables with their values from env.example: postgres:18-alpine and mattermost/mattermost-enterprise-edition:11.7.0"
+    reason: A digest pin needs a literal image name and tag
+  - change: "The five Mattermost data directories are named volumes instead of bind mounts under ./volumes/app/mattermost"
+    reason: "The guide has you create those directories and chown them to 2000:2000, which the worker cannot do. Named volumes take their ownership from the image"
+  - change: "Copied the env.example values that the file uses into .env, with ${...} references written out"
+    reason: "The guide has you copy env.example to .env; the harness writes values literally"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  TZ: "UTC"
+  RESTART_POLICY: "unless-stopped"
+  POSTGRES_DATA_PATH: "./volumes/db/var/lib/postgresql/data"
+  POSTGRES_USER: "mmuser"
+  POSTGRES_PASSWORD: "mmuser_password"
+  POSTGRES_DB: "mattermost"
+  CALLS_PORT: "8443"
+  MATTERMOST_CONFIG_PATH: "mattermost-config"
+  MATTERMOST_DATA_PATH: "mattermost-data"
+  MATTERMOST_LOGS_PATH: "mattermost-logs"
+  MATTERMOST_PLUGINS_PATH: "mattermost-plugins"
+  MATTERMOST_CLIENT_PLUGINS_PATH: "mattermost-client-plugins"
+  MATTERMOST_CONTAINER_READONLY: "false"
+  APP_PORT: "8065"
+  MM_SQLSETTINGS_DRIVERNAME: "postgres"
+  MM_SQLSETTINGS_DATASOURCE: "postgres://mmuser:mmuser_password@postgres:5432/mattermost?sslmode=disable&connect_timeout=10"
+  MM_SERVICESETTINGS_SITEURL: "https://mm.example.com"
+notes: |
+  The image is the Enterprise Edition, which is what upstream's env.example
+  selects. It runs here without a license.
+
+  env.example pins 11.7.0, described there as the latest extended support
+  release. Newer versions exist (12.1.1 in our candidate list).
+
+  Upstream's NGINX container is not included, because it needs a TLS
+  certificate for a real domain; running without it is a documented option. The
+  example domain mm.example.com is kept as the site URL.
+
+  Upstream's memory limits are kept: 4 GB for Mattermost and 16 GB for
+  PostgreSQL. Measured with no users or teams.

@@ -1,0 +1,36 @@
+slug: lobehub
+name: LobeHub
+# The project's deployment compose file, which its setup script downloads. The
+# .env values are those of docker-compose/deploy/.env.example, same commit.
+source: https://github.com/lobehub/lobehub/blob/29851f8bab1e805f0e1178a5b979ea509e10716b/docker-compose/deploy/docker-compose.yml
+readiness:
+  service: lobe
+  port: 3210
+  # Returns the app's version, no sign-in. /health is in the source at v2.3.11 too, but
+  # the Next.js server in that release's image has no route to it and answers 404.
+  path: /api/version   # src/app/(backend)/api/version/route.ts at v2.3.11
+  status: 200
+  timeout_s: 900
+release:
+  service: lobe
+  image: lobehub/lobehub
+  tag: latest
+changes:
+  - change: "Inlined bucket.config.json and searxng-settings.yml as Compose configs in place of their bind mounts"
+    reason: "The worker receives only compose.yaml and .env; the content is unchanged ($ is written as $$ for Compose)"
+  - change: "Removed the elasticsearch service and its volume"
+    reason: "It is off by default (profile elasticsearch), so it never runs here, and it is built locally with no published image, which recipes cannot include"
+  - change: "Set KEY_VAULTS_SECRET, AUTH_SECRET, GATEWAY_SERVICE_TOKEN and RUSTFS_SECRET_KEY to placeholders in .env"
+    reason: "The setup script generates these; fixed fake ones keep runs the same. KEY_VAULTS_SECRET is base64 for 32 bytes, as the script makes it"
+  - change: "Set JWKS_KEY and JWKS_PUBLIC_KEY to the example RSA key printed in RFC 7517, appendix A.2"
+    reason: "LobeHub and its gateway need a real RS256 key pair, so a plain placeholder would not parse; this one is published in the standard and protects nothing"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  No model is loaded and no AI provider key is set. The default stack also runs
+  PostgreSQL (ParadeDB), Redis, RustFS, SearXNG and LobeHub's agent gateway.
+  Elasticsearch search is optional upstream and off.
+
+  Only the application was checked for readiness over HTTP. SearXNG and the
+  gateway have no healthcheck, so the harness only sees that they are running.

@@ -1,0 +1,29 @@
+slug: anythingllm
+name: AnythingLLM
+# The "Docker Compose" example in the project's Docker guide.
+source: https://github.com/Mintplex-Labs/anything-llm/blob/5290caa96209d3cdb3d24ff0c308083f613a745e/docker/HOW_TO_USE_DOCKER.md#L95-L132
+readiness:
+  service: anythingllm
+  port: 3001
+  path: /api/ping   # server/endpoints/system.js; the image's own healthcheck uses it too
+  status: 200
+release:
+  service: anythingllm
+  image: mintplexlabs/anythingllm
+  tag: latest
+changes:
+  - change: "Removed driver_opts (a bind to /path/on/local/disk) from the anythingllm_storage volume"
+    reason: "The path is a placeholder that does not exist on the worker, and the container cannot start without it; an ordinary named volume takes its place"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  No model is loaded. Upstream's example points the chat and embedding settings
+  at an Ollama server on 127.0.0.1:11434, which this stack does not include.
+  Those settings are kept as written, and so is the example JWT_SECRET.
+
+  The guide also gives a docker run command, which leaves the model settings at
+  the image's defaults. The recipe uses the Compose example instead.
+
+  The image's healthcheck runs once a minute and the harness waits for it, so
+  the startup time can be set by that schedule and not by the app.

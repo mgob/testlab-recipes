@@ -1,0 +1,37 @@
+slug: kong
+name: Kong Gateway
+# compose/docker-compose.yml in Kong's Docker repository, at the commit that was
+# current on 2026-12-22.
+source: https://github.com/Kong/docker-kong/blob/79c4f5b728bb04f102984b9568b051301f7f04dd/compose/docker-compose.yml
+readiness:
+  service: kong
+  port: 8001        # Admin API
+  path: /status     # kong/api/routes/health.lua
+  status: 200
+release:
+  service: kong
+  image: kong
+  tag: latest
+changes:
+  - change: "Replaced ${KONG_DOCKER_TAG:-kong:latest} with its default in the three Kong services"
+    reason: A digest pin needs a literal image name and tag
+  - change: "Replaced the ./config bind mount with an inline config holding config/kong.yaml, unchanged"
+    reason: The worker receives only compose.yaml and .env
+  - change: "The kong_postgres_password secret is read from an environment variable instead of the file ./POSTGRES_PASSWORD, with the same value (kong)"
+    reason: The worker receives only compose.yaml and .env
+  - change: "Removed read_only: true from the kong service"
+    reason: "Docker Compose refuses to add inline configs or environment secrets to a container with a read-only root filesystem"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  KONG_POSTGRES_PASSWORD: kong
+notes: |
+  Upstream's default is DB-less mode: one Kong container that reads its
+  configuration from a file. The PostgreSQL services are behind the "database"
+  profile and are not started. A setup with PostgreSQL would use more.
+
+  Measured with upstream's empty configuration: no routes, services or plugins
+  set up, and no traffic.
+
+  latest had the same digest as 3.9.5 on Docker Hub on 2026-12-22.

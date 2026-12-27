@@ -1,0 +1,28 @@
+# Modified by Test Lab from https://github.com/TriliumNext/Trilium/blob/b47fde7e9c613f91fabc0faa062dab2b544e2479/docker-compose.yml
+# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Running `docker-compose up` will create/use the "trilium-data" directory next to this file
+# To run in the background, use `docker-compose up -d`
+services:
+  trilium:
+    # Optionally, replace `latest` with a version tag like `v0.90.3`
+    # Using `latest` may cause unintended updates to the container
+    image: triliumnext/trilium:latest@sha256:a023f1a6ffec527b0c4bff509f2f9a910aabeed7ec9be7858067646b99487bce
+    # Restart the container unless it was stopped by the user
+    restart: unless-stopped
+    ports:
+      # By default, Trilium will be available at http://localhost:8080
+      # It will also be accessible at http://<host-ip>:8080
+      # You might want to limit this with something like Docker Networks, reverse proxies, or firewall rules,
+      # however be aware that using UFW is known to not work with default Docker installations, see:
+      # https://docs.docker.com/engine/network/packet-filtering-firewalls/#docker-and-ufw
+      - '8080:8080'
+    volumes:
+      # Trilium stores its data in `trilium-data` next to this file. To use another directory
+      # on the host, change the part before the colon only.
+      - ./trilium-data:/home/node/trilium-data
+      # Uses the host's timezone instead of UTC. If the host has no /etc/localtime, remove this
+      # line and set `TZ` below instead.
+      - /etc/localtime:/etc/localtime:ro
+    # environment:
+    #   # A timezone identifier from https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+    #   - TZ=America/New_York

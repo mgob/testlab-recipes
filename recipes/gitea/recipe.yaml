@@ -1,0 +1,32 @@
+slug: gitea
+name: Gitea
+# The Compose example under "Basics" on the Docker install page, version 28 docs.
+# The page's @dockerVersion@ is 28.5.0 (packages/content-loader/src/products.ts).
+source: https://gitea.com/gitea/docs/src/commit/1509a4d7c4845d59ffb1b5dee087e89a995a2653/versioned_docs/version-28/installation/with-docker.md
+readiness:
+  service: server
+  port: 3000
+  path: /api/healthz    # routers/web/healthcheck/check.go: checks the database and cache once installed
+  status: 200
+release:
+  service: server
+  image: docker.gitea.com/gitea
+  tag: "28.5.0"
+changes:
+  - change: Filled in the image version that the docs site renders, 28.5.0
+    reason: "The source file holds a template variable, @dockerVersion@"
+  - change: Set GITEA__security__SECRET_KEY to a fixed fake value
+    reason: The install page says to set a secret key before the first start
+  - change: Set GITEA__security__INSTALL_LOCK=true
+    reason: Without it a fresh container serves only the web installer, so the run would measure the installer and not Gitea. This accepts the installer's defaults, including SQLite
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  GITEA_SECRET_KEY: testlab-not-a-secret-0000000000000000000000000000000000000000000
+notes: |
+  Upstream's Compose example uses SQLite, stored in ./gitea, and that is kept.
+  MySQL and PostgreSQL are optional additions in the docs and are not included.
+
+  Measured with no users or repositories. The web installer is skipped; see
+  changes.

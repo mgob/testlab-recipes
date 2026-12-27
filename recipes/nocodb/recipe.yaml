@@ -1,0 +1,27 @@
+slug: nocodb
+name: NocoDB
+# The plain Compose file that the Quickstart page
+# (https://nocodb.com/docs/self-hosting/installation/docker-compose) points to
+# as the same four-container stack its install script makes.
+source: https://github.com/nocodb/nocodb/blob/bdf95372eccb04f77fcba61dc44765f5aa53dec2/docker-compose/examples/quickstart-demo/docker-compose.yml
+readiness:
+  service: nocodb
+  port: 8080
+  path: /api/v1/health     # packages/nocodb/src/controllers/utils.controller.ts; also the Compose healthcheck
+  status: 200
+  timeout_s: 600           # migrations run on first boot
+release:
+  service: nocodb
+  image: nocodb/nocodb
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream's quickstart stack: the app, a separate worker running the same
+  image, PostgreSQL and Redis. The README also documents a single container with
+  SQLite, which is a smaller setup than the one measured here.
+
+  Upstream's demo database password is kept. latest was the same image as
+  2026.12.0 when pinned (2026-12-22).

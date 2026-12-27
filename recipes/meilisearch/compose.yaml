@@ -1,0 +1,11 @@
+# Modified by Test Lab from https://github.com/meilisearch/documentation/blob/b8ad5a31456b2e65e30a9a799362df05113d4eb7/resources/self_hosting/getting_started/docker.mdx#L33-L36
+# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  meilisearch:
+    image: getmeili/meilisearch:latest@sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
+    stdin_open: true
+    tty: true
+    ports:
+      - 7700:7700
+    volumes:
+      - ./meili_data:/meili_data

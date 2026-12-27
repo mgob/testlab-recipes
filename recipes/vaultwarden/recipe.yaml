@@ -1,0 +1,39 @@
+slug: vaultwarden
+name: Vaultwarden
+# The "Docker Compose" example in the project README, at the commit that was
+# current on 2026-12-14. compose.yaml is that block, byte for byte, apart from
+# the changes listed below.
+source: https://github.com/dani-garcia/vaultwarden/blob/d181d2a2c5dcf0cb705194266463c32cd6fd56ee/README.md#L97-L111
+readiness:
+  service: vaultwarden
+  port: 8000          # upstream publishes 127.0.0.1:8000:80; the worker checks 127.0.0.1, so it is kept as is
+  path: /alive        # src/api/web.rs: GET /alive (takes a DB connection, so it also checks SQLite)
+  status: 200
+release:
+  service: vaultwarden
+  image: vaultwarden/server
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream defaults kept: SQLite in ./vw-data (a bind mount inside the project
+  dir, which Docker creates on first start), the placeholder
+  DOMAIN "https://vw.domain.tld", container_name and restart policy. No admin
+  token, SMTP or push settings are added.
+
+  latest resolved to 1.37.5 when pinned (same digest as the 1.37.5 tag on
+  Docker Hub, 2026-12-14).
+
+  /alive is served by Vaultwarden itself (src/api/web.rs, "used by the alive
+  healthcheck to verify the database connection"). The image also defines
+  HEALTHCHECK --interval=60s --timeout=10s with no start period
+  (docker/Dockerfile.debian), and the harness waits for healthchecks to pass,
+  so the container reports healthy only after the first check about 60 s in.
+  Startup time for this app is therefore bounded below by ~60 s by the image's
+  healthcheck schedule, not by the app. The recipe does not override it
+  (that would be tuning); the methodology/report should say so.
+
+  Data lives in a bind mount, not a named volume, so `docker system df -v`
+  volume figures will not include the SQLite files.

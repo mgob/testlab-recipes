@@ -1,0 +1,90 @@
+# Test Lab recipes
+
+How each app on [testlab.sourcemirrors.org](https://testlab.sourcemirrors.org) was installed and measured.
+
+**Think a number is wrong?** [Open an issue](https://github.com/mgob/testlab-recipes/issues) with the app's name and what you expected. Disputed numbers are run again, never edited.
+
+This is a published copy: changes are made in the lab's own repository and copied here.
+
+## What is in a recipe
+
+| File | Holds |
+| --- | --- |
+| `recipe.yaml` | Where the install file came from, every change made to it and why, how the lab tells the app is ready, and notes on what the numbers leave out |
+| `compose.yaml` | The project's own Compose file with those changes, and images pinned by digest |
+| `LICENSE.upstream` | The licence the project publishes that file under |
+| `images.txt` | Only where the Compose file cannot be republished: the images that were run, pinned by digest |
+
+The rule is to change as little as possible, and never to tune an app for a lower number.
+
+Passwords and keys in these files are placeholders or the projects' own examples. Do not use them for anything real.
+
+## Running one
+
+The values under `env` in `recipe.yaml` belong in a `.env` file next to `compose.yaml`. Then:
+
+```bash
+docker compose up -d
+```
+
+These files are for measuring an app on a throwaway machine, not for running it in earnest. For that, follow the project's own instructions at the `source` address.
+
+Where the Compose file is not included, take it from the `source` address and apply the `changes` in `recipe.yaml`.
+
+## Licences
+
+Each `compose.yaml` stays under its project's licence, listed here. Names and trademarks belong to their owners, and no project here endorses this lab.
+
+| Recipe | Compose file's licence |
+| --- | --- |
+| [Worker baseline (empty stack)](recipes/_baseline) | this lab's own |
+| [AdGuard Home](recipes/adguard-home) | not included: its documentation repository states no licence |
+| [AnythingLLM](recipes/anythingllm) | MIT |
+| [Apache Airflow](recipes/apache-airflow) | Apache-2.0 |
+| [Apache Superset](recipes/apache-superset) | Apache-2.0 |
+| [Appsmith](recipes/appsmith) | Apache-2.0 |
+| [Appwrite](recipes/appwrite) | BSD-3-Clause |
+| [Caddy](recipes/caddy) | MIT |
+| [Chatwoot](recipes/chatwoot) | MIT |
+| [code-server](recipes/code-server) | MIT |
+| [Directus](recipes/directus) | not included: its documentation repository states no licence |
+| [drawDB](recipes/drawdb) | AGPL-3.0 |
+| [ERPNext](recipes/erpnext) | MIT |
+| [Gitea](recipes/gitea) | Apache-2.0 |
+| [Glance](recipes/glance) | not included: its template repository states no licence |
+| [Halo](recipes/halo) | not included: its documentation repository states no licence |
+| [Home Assistant](recipes/home-assistant) | not included: its documentation is CC BY-NC-SA 4.0, which rules out commercial use |
+| [Hoppscotch Community Edition](recipes/hoppscotch-community-edition) | MIT |
+| [Immich](recipes/immich) | AGPL-3.0 |
+| [Jellyfin](recipes/jellyfin) | not included: its documentation is CC BY-ND 4.0, which rules out sharing an edited copy |
+| [Kong Gateway](recipes/kong) | Apache-2.0 |
+| [LobeHub](recipes/lobehub) | not included: its licence needs a commercial agreement for distributing derivatives |
+| [LocalAI](recipes/localai) | MIT |
+| [Mattermost](recipes/mattermost) | Apache-2.0 |
+| [MeiliSearch](recipes/meilisearch) | MIT |
+| [Memos](recipes/memos) | not included: its website repository states no licence |
+| [Metabase](recipes/metabase) | AGPL-3.0 |
+| [MindsDB](recipes/mindsdb) | Elastic-2.0 |
+| [NocoDB](recipes/nocodb) | not included: its licence allows distribution for non-commercial purposes only |
+| [Novu](recipes/novu) | MIT |
+| [Odoo](recipes/odoo) | MIT |
+| [Ollama](recipes/ollama) | MIT |
+| [Open WebUI](recipes/open-webui) | not included: its documentation repository states no licence |
+| [Paperless-ngx](recipes/paperless-ngx) | GPL-3.0 |
+| [Penpot](recipes/penpot) | MPL-2.0 |
+| [PhotoPrism](recipes/photoprism) | AGPL-3.0 |
+| [Pi-hole](recipes/pi-hole) | EUPL |
+| [Plane](recipes/plane) | AGPL-3.0 |
+| [Puter](recipes/puter) | AGPL-3.0 |
+| [Reactive Resume](recipes/reactive-resume) | MIT |
+| [Rocket.Chat](recipes/rocket.chat) | MIT |
+| [RSSHub](recipes/rsshub) | AGPL-3.0 |
+| [SiYuan](recipes/siyuan) | AGPL-3.0 |
+| [Stirling-PDF](recipes/stirling-pdf) | not included: its documentation repository states no licence |
+| [Syncthing](recipes/syncthing) | MPL-2.0 |
+| [ToolJet](recipes/tooljet) | not included: the file is published without a licence |
+| [Traefik](recipes/traefik) | MIT |
+| [TriliumNext Notes](recipes/triliumnext-notes) | AGPL-3.0 |
+| [Twenty](recipes/twenty) | AGPL-3.0 |
+| [Umami](recipes/umami) | MIT |
+| [Vaultwarden](recipes/vaultwarden) | AGPL-3.0 |

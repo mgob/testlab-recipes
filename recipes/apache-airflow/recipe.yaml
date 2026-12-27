@@ -1,0 +1,41 @@
+slug: apache-airflow
+name: Apache Airflow
+# The file the "Running Airflow in Docker" guide tells you to download, for
+# 3.4.1, which was the stable version on 2026-12-22. The repository copy at tag
+# 3.4.1 is the same apart from a version placeholder that the docs build fills in:
+# https://github.com/apache/airflow/blob/d598b0dce41b5718769a4162c76da183246ab84b/airflow-core/docs/howto/docker-compose/docker-compose.yaml
+source: https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml
+readiness:
+  service: airflow-apiserver
+  port: 8080
+  path: /api/v2/monitor/health   # the endpoint upstream's healthcheck uses
+  status: 200
+  timeout_s: 900                 # database migration runs before the other services start
+release:
+  service: airflow-apiserver
+  image: apache/airflow
+  tag: 3.4.1
+changes:
+  - change: "Replaced ${AIRFLOW_IMAGE_NAME:-apache/airflow:3.4.1} with its default"
+    reason: A digest pin needs a literal image name and tag
+  - change: Set AIRFLOW_UID to 50000 in .env
+    reason: "The guide has you create .env with AIRFLOW_UID; 50000 is the value it gives for a hand-written file and the default in the Compose file"
+  - change: "Raised the health check timeout of the scheduler, DAG processor, worker and triggerer from 10s to 60s"
+    reason: "Each check starts Airflow's or Celery's command line. On the lab's 2-core VM loading that code alone took about 10 seconds, and the DAG processor never became healthy in three runs although it was working"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+env:
+  AIRFLOW_UID: 50000
+notes: |
+  This is upstream's quick-start setup: the Celery executor with PostgreSQL and
+  Redis, and the API server, scheduler, DAG processor, worker and triggerer in
+  separate containers. Upstream says it is not meant for production. The guide
+  asks for at least 4 GB of memory for Docker, ideally 8 GB.
+
+  The example DAGs are loaded, as in upstream's file, but new DAGs start
+  paused, so nothing is running during the measurement. The optional Flower and
+  CLI services are behind profiles and are not started.
+
+  DAGs, logs, config and plugins are bind mounts, so Docker's volume figures
+  cover only the database.
