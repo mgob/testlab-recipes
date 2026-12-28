@@ -1,4 +1,4 @@
-# Modified by Test Lab from https://github.com/appwrite/appwrite/blob/6fe4b14e5e5379aaa2791d2724446c7df8636448/apps/console/src/lib/docs/compose-generator/composeData.ts
+# Modified by Test Lab from https://github.com/appwrite/appwrite/blob/8fea1ea01a6ff16f6fbc8db7f07da8a99cb3bc1c/apps/console/src/lib/docs/compose-generator/composeData.ts
 # Upstream licence: BSD-3-Clause, see LICENSE.upstream. Every change is listed in recipe.yaml.
 x-logging:
   logging:
@@ -46,7 +46,7 @@ services:
       options:
         max-file: "5"
         max-size: 10m
-    image: appwrite/appwrite:2.8.1@sha256:714c4b9cbd0b5d5566f66b563bb85ede027b6c4b82ad5f4e3830ca70479d37de
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     # The marker is APP_READINESS_MARKER, written by app/http.php once the core schema exists.
     healthcheck:
       test:
@@ -127,8 +127,6 @@ services:
       - _APP_CONSOLE_BITBUCKET_SECRET
       - _APP_CONSOLE_GOOGLE_APP_ID
       - _APP_CONSOLE_GOOGLE_SECRET
-      - _APP_CONSOLE_CHATGPT_APP_ID
-      - _APP_CONSOLE_CHATGPT_SECRET
       - _APP_SYSTEM_EMAIL_NAME
       - _APP_SYSTEM_EMAIL_ADDRESS
       - _APP_SYSTEM_TEAM_EMAIL
@@ -142,7 +140,6 @@ services:
       - _APP_ROUTER_AUTO_CERTIFICATES
       - _APP_OPENSSL_KEY_V1
       - _APP_OPENSSL_KEY_V2
-      - _APP_OPENSSL_KEY_V3
       - _APP_OPENSSL_KEY_CURRENT
       - _APP_OPENSSL_KEY_OLDEST
       - _APP_NOTIFICATIONS_TRACKING_SECRET
@@ -297,7 +294,7 @@ services:
       - appwrite
     environment:
       - VITE_CONSOLE_PROFILE=self-hosted
-      - VITE_APPWRITE_VERSION=2.8.1
+      - VITE_APPWRITE_VERSION=2.8.2
       - APPWRITE_ENDPOINT_SAME_ORIGIN=true
     labels:
       - traefik.enable=true
@@ -319,7 +316,7 @@ services:
         max-file: "5"
         max-size: 10m
     container_name: appwrite-realtime
-    image: appwrite/appwrite:2.8.1@sha256:714c4b9cbd0b5d5566f66b563bb85ede027b6c4b82ad5f4e3830ca70479d37de
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     restart: unless-stopped
     labels:
       - traefik.enable=true
@@ -361,7 +358,6 @@ services:
       - _APP_LIMIT_REALTIME_QUERIES
       - _APP_OPENSSL_KEY_V1
       - _APP_OPENSSL_KEY_V2
-      - _APP_OPENSSL_KEY_V3
       - _APP_OPENSSL_KEY_CURRENT
       - _APP_OPENSSL_KEY_OLDEST
       - _APP_TRUSTED_HEADERS
@@ -389,7 +385,7 @@ services:
         max-file: "5"
         max-size: 10m
     container_name: appwrite-mqtt
-    image: appwrite/appwrite:2.8.1@sha256:714c4b9cbd0b5d5566f66b563bb85ede027b6c4b82ad5f4e3830ca70479d37de
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 1883) ? 0 : 1);"]
@@ -429,7 +425,6 @@ services:
       - _APP_REALTIME_TAIL_RATE
       - _APP_OPENSSL_KEY_V1
       - _APP_OPENSSL_KEY_V2
-      - _APP_OPENSSL_KEY_V3
       - _APP_OPENSSL_KEY_CURRENT
       - _APP_OPENSSL_KEY_OLDEST
       - _APP_REDIS_HOST
@@ -457,7 +452,7 @@ services:
         max-file: "5"
         max-size: 10m
     container_name: appwrite-worker
-    image: appwrite/appwrite:2.8.1@sha256:714c4b9cbd0b5d5566f66b563bb85ede027b6c4b82ad5f4e3830ca70479d37de
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     networks:
       - appwrite
       - browser
@@ -500,7 +495,6 @@ services:
       - _APP_WORKER_PER_CORE
       - _APP_OPENSSL_KEY_V1
       - _APP_OPENSSL_KEY_V2
-      - _APP_OPENSSL_KEY_V3
       - _APP_OPENSSL_KEY_CURRENT
       - _APP_OPENSSL_KEY_OLDEST
       - _APP_EMAIL_SECURITY
@@ -633,7 +627,7 @@ services:
         max-file: "5"
         max-size: 10m
     container_name: appwrite-task-scheduler
-    image: appwrite/appwrite:2.8.1@sha256:714c4b9cbd0b5d5566f66b563bb85ede027b6c4b82ad5f4e3830ca70479d37de
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     networks:
       - appwrite
     depends_on:
@@ -660,7 +654,6 @@ services:
       - _APP_WORKER_PER_CORE
       - _APP_OPENSSL_KEY_V1
       - _APP_OPENSSL_KEY_V2
-      - _APP_OPENSSL_KEY_V3
       - _APP_OPENSSL_KEY_CURRENT
       - _APP_OPENSSL_KEY_OLDEST
       - _APP_OPTIONS_FORCE_HTTPS
@@ -693,7 +686,7 @@ services:
         max-file: "5"
         max-size: 10m
     container_name: appwrite-worker-executions
-    image: appwrite/appwrite:2.8.1-worker-executions@sha256:467542b928ecbef0826374e5adf3f6cc2bd2f903d9c657964cc92c8212970685
+    image: appwrite/appwrite:2.8.2-worker-executions@sha256:e6f7d7c0429e92e1386a9615da2fdcfd5f4ad54ff293dceffbd52c4d967491e4
     networks:
       - appwrite
     depends_on:
@@ -725,7 +718,7 @@ services:
         max-file: "5"
         max-size: 10m
     container_name: appwrite-worker-mails
-    image: appwrite/appwrite:2.8.1-worker-mails@sha256:9f62ac4c215b3fbd416258e5cda290a0dbfbca5447acab66c1d2c457ff839853
+    image: appwrite/appwrite:2.8.2-worker-mails@sha256:504bb7d86245ed2244f4a5d932a4bdb3b0fb5f17e7e8946ee84b52c1f4b33194
     networks:
       - appwrite
     depends_on:
@@ -772,7 +765,7 @@ services:
         max-file: "5"
         max-size: 10m
     container_name: appwrite-task-maintenance
-    image: appwrite/appwrite:2.8.1@sha256:714c4b9cbd0b5d5566f66b563bb85ede027b6c4b82ad5f4e3830ca70479d37de
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     networks:
       - appwrite
     depends_on:
@@ -794,7 +787,6 @@ services:
       - _APP_ROUTER_AUTO_CERTIFICATES
       - _APP_OPENSSL_KEY_V1
       - _APP_OPENSSL_KEY_V2
-      - _APP_OPENSSL_KEY_V3
       - _APP_OPENSSL_KEY_CURRENT
       - _APP_OPENSSL_KEY_OLDEST
       - _APP_REDIS_HOST
@@ -827,7 +819,7 @@ services:
         max-file: "5"
         max-size: 10m
     container_name: appwrite-task-interval
-    image: appwrite/appwrite:2.8.1@sha256:714c4b9cbd0b5d5566f66b563bb85ede027b6c4b82ad5f4e3830ca70479d37de
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     networks:
       - appwrite
     depends_on:
@@ -848,7 +840,6 @@ services:
       - _APP_DOMAIN_SITES
       - _APP_OPENSSL_KEY_V1
       - _APP_OPENSSL_KEY_V2
-      - _APP_OPENSSL_KEY_V3
       - _APP_OPENSSL_KEY_CURRENT
       - _APP_OPENSSL_KEY_OLDEST
       - _APP_REDIS_HOST

@@ -5,7 +5,7 @@ services:
         # two ways to enable Playwright:
         # * comment out marked lines, then use this image instead: diygod/rsshub:chromium-bundled
         # * (consumes more disk space and memory) leave everything unchanged
-        image: diygod/rsshub:latest@sha256:525570065b7f7edcf4b1dab83829467947ef64fb21b3869b04e57a8138f2b838 # or ghcr.io/diygod/rsshub
+        image: diygod/rsshub:latest@sha256:ffb181f1eb6e6e6dac5edb67dc5c5eacb220bed27f20f319855c4c77bd47f507 # or ghcr.io/diygod/rsshub
         restart: always
         ports:
             - '1200:1200'
@@ -24,7 +24,7 @@ services:
             - browserless # marked
 
     browserless: # marked
-        image: ghcr.io/browserless/chromium:latest@sha256:317c03c20b5ee3404fa06aca1723d24c61cc79307fcd16fcdbc2265ccd85fd29 # marked
+        image: ghcr.io/browserless/chromium:latest@sha256:0ffc4058f63d11263408ecae3909443c5716de979511dc40092c5aa78ce7e2cf # marked
         restart: always # marked
         environment: # marked
             TOKEN: '${BROWSERLESS_TOKEN:-rsshub}' # marked

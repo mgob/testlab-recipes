@@ -1,8 +1,8 @@
 slug: erpnext
 name: ERPNext
 # pwd.yml from frappe_docker, the "Demo setup" in its README, at the commit
-# current on 2026-12-22.
-source: https://github.com/frappe/frappe_docker/blob/fb59606e4559f37d12cea0e140e149550b2f7d5e/pwd.yml
+# current on 2026-12-27.
+source: https://github.com/frappe/frappe_docker/blob/2555cfab0968e35a770920191ec22b893312d19e/pwd.yml
 readiness:
   service: frontend
   port: 8080
@@ -12,7 +12,7 @@ readiness:
 release:
   service: frontend
   image: frappe/erpnext
-  tag: v16.64.0
+  tag: v16.64.1
 changes:
   - change: "frontend also waits for create-site to finish (depends_on with service_completed_successfully; the two existing entries were rewritten in the long form this needs)"
     reason: "create-site installs ERPNext and then exits. The site can answer requests before that is done, and the harness fails a run if a container exits after the app is counted as ready. This changes start order only"

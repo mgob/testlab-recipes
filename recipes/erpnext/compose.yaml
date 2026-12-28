@@ -1,8 +1,8 @@
-# Modified by Test Lab from https://github.com/frappe/frappe_docker/blob/fb59606e4559f37d12cea0e140e149550b2f7d5e/pwd.yml
+# Modified by Test Lab from https://github.com/frappe/frappe_docker/blob/2555cfab0968e35a770920191ec22b893312d19e/pwd.yml
 # Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
 services:
   backend:
-    image: frappe/erpnext:v16.64.0@sha256:84fe6a72aad9f0c43dd3244c6e8c49365cee34c8f193b5d42ab2121a757b0a00
+    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
     networks:
       - frappe_network
     deploy:
@@ -21,7 +21,7 @@ services:
         condition: service_completed_successfully
 
   configurator:
-    image: frappe/erpnext:v16.64.0@sha256:84fe6a72aad9f0c43dd3244c6e8c49365cee34c8f193b5d42ab2121a757b0a00
+    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
     networks:
       - frappe_network
     deploy:
@@ -52,7 +52,7 @@ services:
       - logs:/home/frappe/frappe-bench/logs
 
   create-site:
-    image: frappe/erpnext:v16.64.0@sha256:84fe6a72aad9f0c43dd3244c6e8c49365cee34c8f193b5d42ab2121a757b0a00
+    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
     networks:
       - frappe_network
     depends_on:
@@ -116,7 +116,7 @@ services:
       - db-data:/var/lib/mysql
 
   frontend:
-    image: frappe/erpnext:v16.64.0@sha256:84fe6a72aad9f0c43dd3244c6e8c49365cee34c8f193b5d42ab2121a757b0a00
+    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
     networks:
       - frappe_network
     depends_on:
@@ -149,7 +149,7 @@ services:
       - "8080:8080"
 
   queue-long:
-    image: frappe/erpnext:v16.64.0@sha256:84fe6a72aad9f0c43dd3244c6e8c49365cee34c8f193b5d42ab2121a757b0a00
+    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
     networks:
       - frappe_network
     deploy:
@@ -171,7 +171,7 @@ services:
         condition: service_completed_successfully
 
   queue-short:
-    image: frappe/erpnext:v16.64.0@sha256:84fe6a72aad9f0c43dd3244c6e8c49365cee34c8f193b5d42ab2121a757b0a00
+    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
     networks:
       - frappe_network
     deploy:
@@ -211,7 +211,7 @@ services:
         condition: on-failure
 
   scheduler:
-    image: frappe/erpnext:v16.64.0@sha256:84fe6a72aad9f0c43dd3244c6e8c49365cee34c8f193b5d42ab2121a757b0a00
+    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
     networks:
       - frappe_network
     deploy:
@@ -228,7 +228,7 @@ services:
         condition: service_completed_successfully
 
   websocket:
-    image: frappe/erpnext:v16.64.0@sha256:84fe6a72aad9f0c43dd3244c6e8c49365cee34c8f193b5d42ab2121a757b0a00
+    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
     networks:
       - frappe_network
     deploy:

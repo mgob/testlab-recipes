@@ -3,9 +3,9 @@ name: Appwrite
 # The "Manual installation" files at
 # https://appwrite.io/docs/advanced/self-hosting/installation with the page's
 # default choices (PostgreSQL, combined workers, AutoGravity on), as served on
-# 2026-12-22. The page builds them from the file below. The recommended install
+# 2026-12-27. The page builds them from the file below. The recommended install
 # is an interactive web wizard, which the harness cannot run.
-source: https://github.com/appwrite/appwrite/blob/6fe4b14e5e5379aaa2791d2724446c7df8636448/apps/console/src/lib/docs/compose-generator/composeData.ts
+source: https://github.com/appwrite/appwrite/blob/8fea1ea01a6ff16f6fbc8db7f07da8a99cb3bc1c/apps/console/src/lib/docs/compose-generator/composeData.ts
 readiness:
   service: traefik              # publishes port 80 and forwards to the appwrite service once it is healthy
   port: 80
@@ -15,7 +15,7 @@ readiness:
 release:
   service: appwrite
   image: appwrite/appwrite
-  tag: 2.8.1
+  tag: 2.8.2
 changes:
   - change: "Replaced the bind mounts of clickhouse-config.xml and clickhouse-init.sh with inline configs, unchanged"
     reason: The worker receives only compose.yaml and .env
@@ -85,8 +85,6 @@ env:
   _APP_CONSOLE_BITBUCKET_SECRET: ""
   _APP_CONSOLE_GOOGLE_APP_ID: ""
   _APP_CONSOLE_GOOGLE_SECRET: ""
-  _APP_CONSOLE_CHATGPT_APP_ID: ""
-  _APP_CONSOLE_CHATGPT_SECRET: ""
   _APP_DB_ADAPTER: "postgresql"
   _APP_DB_HOST: "postgresql"
   _APP_DB_PORT: "5432"

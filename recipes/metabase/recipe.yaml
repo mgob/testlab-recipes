@@ -1,7 +1,7 @@
 slug: metabase
 name: Metabase
-# "Example Docker compose YAML file" in the project's Docker docs, at release v0.65.11.
-source: https://github.com/metabase/metabase/blob/313a6f7ec455234f5882bbec3706b07365df4ea1/docs/installation-and-operation/running-metabase-on-docker.md#example-docker-compose-yaml-file
+# "Example Docker compose YAML file" in the project's Docker docs, at release v0.65.12.
+source: https://github.com/metabase/metabase/blob/49196884ddf33ebfac686ec57663f29fd5f00b59/docs/installation-and-operation/running-metabase-on-docker.md#example-docker-compose-yaml-file
 readiness:
   service: metabase
   port: 3000
@@ -11,10 +11,10 @@ readiness:
 release:
   service: metabase
   image: metabase/metabase
-  tag: v0.65.11
+  tag: v0.65.12
 changes:
-  - change: "Replaced the docs template variable in the image tag (v0.{{ page.latest_release }}) with v0.65.11"
-    reason: "It is filled in when the docs site is built; v0.65.11 is what the published page showed on 2026-12-22"
+  - change: "Replaced the docs template variable in the image tag (v0.{{ page.latest_release }}) with v0.65.12"
+    reason: "It is filled in when the docs site is built; v0.65.12 is what the published page showed on 2026-12-27"
   - change: Pinned images by digest
     reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
 needs: []
