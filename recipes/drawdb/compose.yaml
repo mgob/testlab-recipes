@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/drawdb-io/drawdb/blob/a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef/README.md?plain=1#L56
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 services:
   drawdb:
     image: ghcr.io/drawdb-io/drawdb:latest@sha256:8239ebdde4e23b35da2e68fc6ea158bffb6e59dad09abc7d1b1234d66ce6fbd4

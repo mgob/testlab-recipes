@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/mattermost/docker/blob/7ead5a1af03ee3641302386b85faf2c8580b4296/docker-compose.yml
-# Upstream licence: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 # https://docs.docker.com/compose/environment-variables/
 services:
   postgres:

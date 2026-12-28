@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/makeplane/plane/releases/download/v1.5.3/docker-compose.yml
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 x-db-env: &db-env
   PGHOST: ${PGHOST:-plane-db}
   PGDATABASE: ${PGDATABASE:-plane}

@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/penpot/penpot/blob/9d5155e3864a4e043924d93ddd8518fc38e1ab7f/docker/images/docker-compose.yaml
-# Upstream licence: MPL-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: MPL-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 ## Common flags:
 # demo-users
 # email-verification

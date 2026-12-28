@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/appwrite/appwrite/blob/8fea1ea01a6ff16f6fbc8db7f07da8a99cb3bc1c/apps/console/src/lib/docs/compose-generator/composeData.ts
-# Upstream licence: BSD-3-Clause, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: BSD-3-Clause, see LICENSE.upstream. Every change is listed in recipe.yaml.
 x-logging:
   logging:
     driver: json-file

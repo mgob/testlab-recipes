@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/Kong/docker-kong/blob/79c4f5b728bb04f102984b9568b051301f7f04dd/compose/docker-compose.yml
-# Upstream licence: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 version: '3.9'
 
 x-kong-config:

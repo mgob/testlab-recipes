@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/chatwoot/chatwoot/blob/d372548ec7fdbe71ca9a31fa50513a2578a28e39/docker-compose.production.yaml
-# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
 version: '3'
 
 services:

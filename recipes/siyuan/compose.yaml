@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/siyuan-note/siyuan/blob/b490d02338e40b2e3b48f92120b0db8f63d99c82/README.md#L257-L270
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 version: "3.9"
 services:
   main:

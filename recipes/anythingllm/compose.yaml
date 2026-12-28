@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/Mintplex-Labs/anything-llm/blob/5290caa96209d3cdb3d24ff0c308083f613a745e/docker/HOW_TO_USE_DOCKER.md#L95-L132
-# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
 version: '3.8'
 services:
   anythingllm:

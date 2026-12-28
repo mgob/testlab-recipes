@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/syncthing/syncthing/blob/3875bc41607eb4843d7d95deb607ac5fe5d6efde/README-Docker.md
-# Upstream licence: MPL-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: MPL-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 ---
 version: "3"
 services:

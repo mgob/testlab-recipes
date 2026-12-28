@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/mudler/LocalAI/blob/b3c8a2eceb37ef5ab0f41b2bb00c75c9a09fdf9f/docker-compose.yaml
-# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
 # LocalAI with Docker Compose.
 #
 #   curl -fsSL https://localai.io/install/docker-compose.yaml -o docker-compose.yaml

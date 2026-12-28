@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/RocketChat/rocketchat-compose/blob/967a4d3a8a7dd8be1836067f447a60cb10f86b00/compose.yml
-# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
 services:
   # --- compose.database.yml ---
   mongodb-fix-permission-container:

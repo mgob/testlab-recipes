@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/photoprism/photoprism/blob/963b58c5034a45010b3944841f2bcc2e289abadd/setup/docker/compose.yaml
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 # Example Docker Compose config file for PhotoPrism (Linux / AMD64)
 #
 # Note:

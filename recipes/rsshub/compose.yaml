@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/DIYgod/RSSHub/blob/10e13d176694c19411b253f4e130a940bf0ad005/docker-compose.yml
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 services:
     rsshub:
         # two ways to enable Playwright:

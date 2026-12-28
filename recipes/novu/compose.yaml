@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/novuhq/novu/blob/1c25608a9642868a71b9e5627b1d628f67d66b5a/docker/community/docker-compose.yml
-# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
 name: novu
 services:
   redis:

@@ -9,7 +9,7 @@ readiness:
   port: 2283
   path: /api/server/ping   # server/src/controllers/server.controller.ts; also what the image's healthcheck calls
   status: 200
-  timeout_s: 900           # first boot initialises PostgreSQL and runs all migrations
+  timeout_s: 900           # first boot initializes PostgreSQL and runs all migrations
 release:
   service: immich-server
   image: ghcr.io/immich-app/immich-server

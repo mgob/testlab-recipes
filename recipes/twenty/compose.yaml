@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/twentyhq/twenty/blob/2dd25c552250cb10018005e0199ed7568fd0d41c/packages/twenty-docker/docker-compose.yml
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 name: twenty
 
 services:

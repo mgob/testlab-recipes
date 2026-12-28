@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/docker/docker-compose.yml
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 #
 # WARNING: To install Immich, follow our guide: https://docs.immich.app/install/docker-compose
 #

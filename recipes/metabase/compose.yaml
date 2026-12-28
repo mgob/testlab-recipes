@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/metabase/metabase/blob/49196884ddf33ebfac686ec57663f29fd5f00b59/docs/installation-and-operation/running-metabase-on-docker.md#example-docker-compose-yaml-file
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 services:
   metabase:
     image: metabase/metabase:v0.65.12@sha256:2ca7d03e80565447920dcd56b835ecaf172b8a827437a05f94b3244d2215a0f3

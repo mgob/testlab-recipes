@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://gitea.com/gitea/docs/src/commit/1509a4d7c4845d59ffb1b5dee087e89a995a2653/versioned_docs/version-28/installation/with-docker.md
-# Upstream licence: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 networks:
   gitea:
     external: false

@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/paperless-ngx/paperless-ngx/blob/af44a00277e43df512029852ea04cf02e1a59819/docker/compose/docker-compose.postgres.yml
-# Upstream licence: GPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: GPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 # Docker Compose file for running paperless from the Docker Hub.
 # This file contains everything paperless needs to run.
 # Paperless supports amd64, arm and arm64 hardware.

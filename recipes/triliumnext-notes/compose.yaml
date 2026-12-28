@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/TriliumNext/Trilium/blob/b47fde7e9c613f91fabc0faa062dab2b544e2479/docker-compose.yml
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 # Running `docker-compose up` will create/use the "trilium-data" directory next to this file
 # To run in the background, use `docker-compose up -d`
 services:

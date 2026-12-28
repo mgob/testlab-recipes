@@ -30,7 +30,7 @@ needs: []
 # as internal.sh fills it in.
 notes: |
   The documented Compose file uses the Enterprise Edition image, run here
-  without a licence. The Community Edition image is a separate one and is not
+  without a license. The Community Edition image is a separate one and is not
   what is measured.
 
   The tooljet container also runs Redis and PostgREST inside it, so its figures

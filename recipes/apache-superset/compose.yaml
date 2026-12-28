@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/apache/superset/blob/c83fb2bb1dcfac41ac51bcebd82471f4a7180d18/docker-compose-image-tag.yml
-# Upstream licence: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 #
 # Licensed to the Apache Software Foundation (ASF) under one or more
 # contributor license agreements.  See the NOTICE file distributed with

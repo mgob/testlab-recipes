@@ -12,7 +12,7 @@ This is a published copy: changes are made in the lab's own repository and copie
 | --- | --- |
 | `recipe.yaml` | Where the install file came from, every change made to it and why, how the lab tells the app is ready, and notes on what the numbers leave out |
 | `compose.yaml` | The project's own Compose file with those changes, and images pinned by digest |
-| `LICENSE.upstream` | The licence the project publishes that file under |
+| `LICENSE.upstream` | The license the project publishes that file under |
 | `images.txt` | Only where the Compose file cannot be republished: the images that were run, pinned by digest |
 
 The rule is to change as little as possible, and never to tune an app for a lower number.
@@ -31,14 +31,19 @@ These files are for measuring an app on a throwaway machine, not for running it 
 
 Where the Compose file is not included, take it from the `source` address and apply the `changes` in `recipe.yaml`.
 
-## Licences
+## Licenses
 
-Each `compose.yaml` stays under its project's licence, listed here. Names and trademarks belong to their owners, and no project here endorses this lab.
+Two kinds of license apply here:
 
-| Recipe | Compose file's licence |
+- **What this lab wrote is under the [MIT License](LICENSE):** this README, the recipe for the empty baseline, each `images.txt`, and each `recipe.yaml` apart from the values under `env`, which mostly come from the projects.
+- **Each other `compose.yaml` stays under its project's own license,** listed below, with the text in `LICENSE.upstream` next to it. The MIT License does not cover those files.
+
+Names and trademarks belong to their owners, and no project here endorses this lab.
+
+| Recipe | Compose file's license |
 | --- | --- |
-| [Worker baseline (empty stack)](recipes/_baseline) | this lab's own |
-| [AdGuard Home](recipes/adguard-home) | not included: its documentation repository states no licence |
+| [Worker baseline (empty stack)](recipes/_baseline) | MIT, this lab's own |
+| [AdGuard Home](recipes/adguard-home) | not included: its documentation repository states no license |
 | [AnythingLLM](recipes/anythingllm) | MIT |
 | [Apache Airflow](recipes/apache-airflow) | Apache-2.0 |
 | [Apache Superset](recipes/apache-superset) | Apache-2.0 |
@@ -47,29 +52,29 @@ Each `compose.yaml` stays under its project's licence, listed here. Names and tr
 | [Caddy](recipes/caddy) | MIT |
 | [Chatwoot](recipes/chatwoot) | MIT |
 | [code-server](recipes/code-server) | MIT |
-| [Directus](recipes/directus) | not included: its documentation repository states no licence |
+| [Directus](recipes/directus) | not included: its documentation repository states no license |
 | [drawDB](recipes/drawdb) | AGPL-3.0 |
 | [ERPNext](recipes/erpnext) | MIT |
 | [Gitea](recipes/gitea) | Apache-2.0 |
-| [Glance](recipes/glance) | not included: its template repository states no licence |
-| [Halo](recipes/halo) | not included: its documentation repository states no licence |
+| [Glance](recipes/glance) | not included: its template repository states no license |
+| [Halo](recipes/halo) | not included: its documentation repository states no license |
 | [Home Assistant](recipes/home-assistant) | not included: its documentation is CC BY-NC-SA 4.0, which rules out commercial use |
 | [Hoppscotch Community Edition](recipes/hoppscotch-community-edition) | MIT |
 | [Immich](recipes/immich) | AGPL-3.0 |
 | [Jellyfin](recipes/jellyfin) | not included: its documentation is CC BY-ND 4.0, which rules out sharing an edited copy |
 | [Kong Gateway](recipes/kong) | Apache-2.0 |
-| [LobeHub](recipes/lobehub) | not included: its licence needs a commercial agreement for distributing derivatives |
+| [LobeHub](recipes/lobehub) | not included: its license needs a commercial agreement for distributing derivatives |
 | [LocalAI](recipes/localai) | MIT |
 | [Mattermost](recipes/mattermost) | Apache-2.0 |
 | [MeiliSearch](recipes/meilisearch) | MIT |
-| [Memos](recipes/memos) | not included: its website repository states no licence |
+| [Memos](recipes/memos) | not included: its website repository states no license |
 | [Metabase](recipes/metabase) | AGPL-3.0 |
 | [MindsDB](recipes/mindsdb) | Elastic-2.0 |
-| [NocoDB](recipes/nocodb) | not included: its licence allows distribution for non-commercial purposes only |
+| [NocoDB](recipes/nocodb) | not included: its license allows distribution for non-commercial purposes only |
 | [Novu](recipes/novu) | MIT |
 | [Odoo](recipes/odoo) | MIT |
 | [Ollama](recipes/ollama) | MIT |
-| [Open WebUI](recipes/open-webui) | not included: its documentation repository states no licence |
+| [Open WebUI](recipes/open-webui) | not included: its documentation repository states no license |
 | [Paperless-ngx](recipes/paperless-ngx) | GPL-3.0 |
 | [Penpot](recipes/penpot) | MPL-2.0 |
 | [PhotoPrism](recipes/photoprism) | AGPL-3.0 |
@@ -80,9 +85,9 @@ Each `compose.yaml` stays under its project's licence, listed here. Names and tr
 | [Rocket.Chat](recipes/rocket.chat) | MIT |
 | [RSSHub](recipes/rsshub) | AGPL-3.0 |
 | [SiYuan](recipes/siyuan) | AGPL-3.0 |
-| [Stirling-PDF](recipes/stirling-pdf) | not included: its documentation repository states no licence |
+| [Stirling-PDF](recipes/stirling-pdf) | not included: its documentation repository states no license |
 | [Syncthing](recipes/syncthing) | MPL-2.0 |
-| [ToolJet](recipes/tooljet) | not included: the file is published without a licence |
+| [ToolJet](recipes/tooljet) | not included: the file is published without a license |
 | [Traefik](recipes/traefik) | MIT |
 | [TriliumNext Notes](recipes/triliumnext-notes) | AGPL-3.0 |
 | [Twenty](recipes/twenty) | AGPL-3.0 |

@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/frappe/frappe_docker/blob/2555cfab0968e35a770920191ec22b893312d19e/pwd.yml
-# Upstream licence: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
 services:
   backend:
     image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d

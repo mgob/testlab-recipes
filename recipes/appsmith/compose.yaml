@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/appsmithorg/appsmith-docs/blob/0d233ef72f22eebfe0ecdfc04784682d5ce26e37/website/static/files/community-edition/docker-compose.yml
-# Upstream licence: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 version: "3"
 
 services:

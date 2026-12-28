@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/HeyPuter/puter/blob/6be802162ab1fe091a61c2cc80539594d8f7483d/docker-compose.yml
-# Upstream licence: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 ---
 # Self-hosted Puter — full stack.
 #

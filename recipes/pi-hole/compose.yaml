@@ -1,5 +1,5 @@
 # Modified by Test Lab from https://github.com/pi-hole/docker-pi-hole/blob/0528566b0a83dc5ca57f62a0cad7b41840ccaaab/README.md#L41-L79
-# Upstream licence: EUPL, see LICENSE.upstream. Every change is listed in recipe.yaml.
+# Upstream license: EUPL, see LICENSE.upstream. Every change is listed in recipe.yaml.
 # More info at https://github.com/pi-hole/docker-pi-hole/ and https://docs.pi-hole.net/
 services:
   pihole:
