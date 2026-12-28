@@ -14,6 +14,9 @@ release:
   service: immich-server
   image: ghcr.io/immich-app/immich-server
   tag: v4                  # IMMICH_VERSION in upstream's example.env
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/immich-app/immich/main/docker/example.env
+  pattern: 'IMMICH_VERSION=(v\d+)'
 changes:
   - change: Pinned images by digest
     reason: "Reproducibility: the worker pulls exactly these images; upstream already pins valkey"

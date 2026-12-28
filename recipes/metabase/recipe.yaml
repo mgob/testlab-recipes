@@ -12,6 +12,9 @@ release:
   service: metabase
   image: metabase/metabase
   tag: v0.65.12
+version_source:    # where the project names the version to install
+  url: https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker
+  pattern: 'metabase/metabase:(v[\d.]*\d)'
 changes:
   - change: "Replaced the docs template variable in the image tag (v0.{{ page.latest_release }}) with v0.65.12"
     reason: "It is filled in when the docs site is built; v0.65.12 is what the published page showed on 2026-12-27"

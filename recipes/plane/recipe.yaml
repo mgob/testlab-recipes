@@ -13,6 +13,9 @@ release:
   service: api
   image: makeplane/plane-backend
   tag: v1.5.3
+version_source:    # where the project names the version to install
+  url: https://github.com/makeplane/plane/releases/latest/download/docker-compose.yml
+  pattern: 'APP_RELEASE:-(v[\d.]+)'
 changes:
   - change: "Replaced ${APP_RELEASE:-v1.5.3} with v1.5.3 in the image names, and left APP_RELEASE out of env"
     reason: An image pinned by digest cannot take its tag from a variable; this is the file's own default

@@ -16,6 +16,9 @@ release:
   service: rocketchat
   image: registry.rocket.chat/rocketchat/rocket.chat
   tag: 8.0.1
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/RocketChat/rocketchat-compose/main/compose.yml
+  pattern: 'RELEASE:-([\d.]+)'
 changes:
   - change: "Used compose.database.yml, compose.yml and compose.nats.yml, without compose.monitoring.yml, compose.traefik.yml and docker.yml"
     reason: "The docs' first command includes them, but monitoring mounts more than a dozen config and dashboard files that the worker does not receive. The docs give this exact smaller command as an option. docker.yml only adds to the monitoring stack and a Rocket.Chat healthcheck, and cannot be used without the monitoring file"

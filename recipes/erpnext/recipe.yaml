@@ -13,6 +13,9 @@ release:
   service: frontend
   image: frappe/erpnext
   tag: v16.64.1
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/frappe/frappe_docker/main/pwd.yml
+  pattern: 'frappe/erpnext:(v[\d.]+)'
 changes:
   - change: "frontend also waits for create-site to finish (depends_on with service_completed_successfully; the two existing entries were rewritten in the long form this needs)"
     reason: "create-site installs ERPNext and then exits. The site can answer requests before that is done, and the harness fails a run if a container exits after the app is counted as ready. This changes start order only"

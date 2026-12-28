@@ -13,6 +13,9 @@ release:
   service: penpot-backend
   image: penpotapp/backend
   tag: "2.18"
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/penpot/penpot/main/docker/images/docker-compose.yaml
+  pattern: 'PENPOT_VERSION:-(\d+\.\d+)'
 changes:
   - change: "Replaced ${PENPOT_VERSION:-2.18} with its default, 2.18, in the five Penpot images"
     reason: A digest pin needs a literal tag

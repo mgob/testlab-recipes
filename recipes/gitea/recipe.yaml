@@ -12,6 +12,9 @@ release:
   service: server
   image: docker.gitea.com/gitea
   tag: "28.5.0"
+version_source:    # where the project names the version to install
+  url: https://docs.gitea.com/installation/install-with-docker
+  pattern: 'docker\.gitea\.com/gitea:(\d+\.\d+\.\d+)'
 changes:
   - change: Filled in the image version that the docs site renders, 28.5.0
     reason: "The source file holds a template variable, @dockerVersion@"

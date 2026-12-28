@@ -11,6 +11,9 @@ release:
   service: traefik
   image: traefik
   tag: v3.8
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/traefik/traefik/master/docs/content/getting-started/docker.md
+  pattern: 'image: traefik:(v[\d.]+)'
 changes:
   - change: Pinned images by digest
     reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"

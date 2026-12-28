@@ -12,6 +12,9 @@ release:
   service: halo
   image: registry.fit2cloud.com/halo/halo
   tag: "2.28"
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/halo-dev/docs/main/docs/guide/install/docker-compose.mdx
+  pattern: 'halo/halo(?:-pro)?:(\d+\.\d+)'
 changes:
   - change: "Image halo/halo-pro changed to halo/halo"
     reason: "The guide's example uses the paid edition and says to replace halo-pro with halo for the open source community edition, which is the app in the catalog"

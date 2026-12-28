@@ -15,6 +15,9 @@ release:
   service: directus
   image: directus/directus
   tag: "12.8.0"
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/directus/docs/main/content/self-hosting/3.deploying.md
+  pattern: 'directus/directus:(\d+\.\d+\.\d+)'
 changes:
   - change: "Replaced the image tag placeholder REPLACE_WITH_VERSION with 12.8.0"
     reason: Upstream leaves the version to the reader; 12.8.0 is the version its docs use elsewhere and was also latest on 2026-12-22

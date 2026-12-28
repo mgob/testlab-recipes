@@ -15,6 +15,9 @@ release:
   service: api
   image: ghcr.io/novuhq/novu/api
   tag: 3.21.0
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/novuhq/novu/next/docker/community/docker-compose.yml
+  pattern: 'novu/api:([\d.]+)'
 changes:
   - change: "JWT_SECRET, STORE_ENCRYPTION_KEY and NOVU_SECRET_KEY set to fixed fake values"
     reason: "Upstream leaves them empty and setup.sh generates random ones; STORE_ENCRYPTION_KEY must be exactly 32 characters"

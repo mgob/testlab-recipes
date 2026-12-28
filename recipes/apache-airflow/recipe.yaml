@@ -15,6 +15,9 @@ release:
   service: airflow-apiserver
   image: apache/airflow
   tag: 3.4.1
+version_source:    # where the project names the version to install
+  url: https://airflow.apache.org/docs/apache-airflow/stable/docker-compose.yaml
+  pattern: 'apache/airflow:([\d.]+)'
 changes:
   - change: "Replaced ${AIRFLOW_IMAGE_NAME:-apache/airflow:3.4.1} with its default"
     reason: A digest pin needs a literal image name and tag

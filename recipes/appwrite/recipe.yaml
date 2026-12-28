@@ -16,6 +16,9 @@ release:
   service: appwrite
   image: appwrite/appwrite
   tag: 2.8.2
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/appwrite/appwrite/main/apps/console/src/lib/docs/compose-generator/composeData.ts
+  pattern: 'VITE_APPWRITE_VERSION=([\d.]+)'
 changes:
   - change: "Replaced the bind mounts of clickhouse-config.xml and clickhouse-init.sh with inline configs, unchanged"
     reason: The worker receives only compose.yaml and .env

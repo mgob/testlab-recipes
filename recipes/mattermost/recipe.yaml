@@ -13,6 +13,9 @@ release:
   service: mattermost
   image: mattermost/mattermost-enterprise-edition
   tag: 11.7.0
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/mattermost/docker/main/env.example
+  pattern: 'MATTERMOST_IMAGE_TAG=([\d.]+)'
 changes:
   - change: "Merged the ports from docker-compose.without-nginx.yml into the main file"
     reason: "The guide passes both files with -f; the worker receives a single Compose file"
