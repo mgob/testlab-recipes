@@ -1,4 +1,4 @@
-# Modified by Test Lab from https://gitea.com/gitea/docs/src/commit/1509a4d7c4845d59ffb1b5dee087e89a995a2653/versioned_docs/version-28/installation/with-docker.md
+# Modified by Test Lab from https://gitea.com/gitea/docs/src/commit/98d0d1298b0b66112b671c1e867288b88d21701e/versioned_docs/version-29/installation/with-docker.md
 # Upstream license: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
 networks:
   gitea:
@@ -6,7 +6,7 @@ networks:
 
 services:
   server:
-    image: docker.gitea.com/gitea:28.5.0@sha256:619803f3608fee9d3689e7747343f09ca341230a0c32122740802609b097fa3d
+    image: docker.gitea.com/gitea:29.0.0@sha256:33bc0c980fc8e4b4760f14b4c0beeed6c0539127f8c14d7b1a474091b54b2605
     container_name: gitea
     restart: always
     networks:

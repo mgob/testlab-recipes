@@ -1,8 +1,8 @@
 slug: gitea
 name: Gitea
-# The Compose example under "Basics" on the Docker install page, version 28 docs.
-# The page's @dockerVersion@ is 28.5.0 (packages/content-loader/src/products.ts).
-source: https://gitea.com/gitea/docs/src/commit/1509a4d7c4845d59ffb1b5dee087e89a995a2653/versioned_docs/version-28/installation/with-docker.md
+# The Compose example under "Basics" on the Docker install page, version 29 docs.
+# The page's @dockerVersion@ is 29.0.0 (packages/content-loader/src/products.ts).
+source: https://gitea.com/gitea/docs/src/commit/98d0d1298b0b66112b671c1e867288b88d21701e/versioned_docs/version-29/installation/with-docker.md
 readiness:
   service: server
   port: 3000
@@ -11,12 +11,12 @@ readiness:
 release:
   service: server
   image: docker.gitea.com/gitea
-  tag: "28.5.0"
+  tag: "29.0.0"
 version_source:    # where the project names the version to install
   url: https://docs.gitea.com/installation/install-with-docker
   pattern: 'docker\.gitea\.com/gitea:(\d+\.\d+\.\d+)'
 changes:
-  - change: Filled in the image version that the docs site renders, 28.5.0
+  - change: Filled in the image version that the docs site renders, 29.0.0
     reason: "The source file holds a template variable, @dockerVersion@"
   - change: Set GITEA__security__SECRET_KEY to a fixed fake value
     reason: The install page says to set a secret key before the first start
