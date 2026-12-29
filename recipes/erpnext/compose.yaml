@@ -2,7 +2,7 @@
 # Upstream license: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
 services:
   backend:
-    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
+    image: frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4
     networks:
       - frappe_network
     deploy:
@@ -21,7 +21,7 @@ services:
         condition: service_completed_successfully
 
   configurator:
-    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
+    image: frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4
     networks:
       - frappe_network
     deploy:
@@ -52,7 +52,7 @@ services:
       - logs:/home/frappe/frappe-bench/logs
 
   create-site:
-    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
+    image: frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4
     networks:
       - frappe_network
     depends_on:
@@ -116,7 +116,7 @@ services:
       - db-data:/var/lib/mysql
 
   frontend:
-    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
+    image: frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4
     networks:
       - frappe_network
     depends_on:
@@ -149,7 +149,7 @@ services:
       - "8080:8080"
 
   queue-long:
-    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
+    image: frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4
     networks:
       - frappe_network
     deploy:
@@ -171,7 +171,7 @@ services:
         condition: service_completed_successfully
 
   queue-short:
-    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
+    image: frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4
     networks:
       - frappe_network
     deploy:
@@ -211,7 +211,7 @@ services:
         condition: on-failure
 
   scheduler:
-    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
+    image: frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4
     networks:
       - frappe_network
     deploy:
@@ -228,7 +228,7 @@ services:
         condition: service_completed_successfully
 
   websocket:
-    image: frappe/erpnext:v16.64.1@sha256:c5b0fa5039cda463406452d1298b723079fb915ab88806e16db66dcfe5c33e8d
+    image: frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4
     networks:
       - frappe_network
     deploy:
