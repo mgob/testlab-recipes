@@ -1,2 +1,2 @@
-tooljet: tooljet/tooljet:ee-lts-latest@sha256:f0448ca5c6bf92b06e956cc6797e5e45c174e38bdc8c855bb805b8515f9bf8dd
+tooljet: tooljet/tooljet:ee-lts-latest@sha256:a006c6b283d16612186aee3caf62c3c8f51cafdb2ef97868daf5562959ec0cf5
 postgres: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
