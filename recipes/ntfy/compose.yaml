@@ -1,0 +1,23 @@
+# Modified by Test Lab from https://github.com/binwiederhier/ntfy/blob/b8e7b1abbc3f44d5ec51aa44f9d373f344e6b25b/docs/install.md#L400-L421
+# Upstream license: Apache-2.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  ntfy:
+    image: binwiederhier/ntfy:latest@sha256:d8d5029228fea8cbb61feb0b1e1cc83d4efbf883912adf2c89faeb76cc8ea757
+    container_name: ntfy
+    command:
+      - serve
+    environment:
+      - TZ=UTC    # optional: set desired timezone
+    volumes:
+      - /var/cache/ntfy:/var/cache/ntfy
+      - /etc/ntfy:/etc/ntfy
+    ports:
+      - 80:80
+    healthcheck: # optional: remember to adapt the host:port to your environment
+        test: ["CMD-SHELL", "wget -q --tries=1 http://localhost:80/v1/health -O - | grep -Eo '\"healthy\"\\s*:\\s*true' || exit 1"]
+        interval: 60s
+        timeout: 10s
+        retries: 3
+        start_period: 40s
+    restart: unless-stopped
+    init: true # needed, if healthcheck is used. Prevents zombie processes

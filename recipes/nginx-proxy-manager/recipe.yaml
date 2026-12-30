@@ -1,0 +1,24 @@
+slug: nginx-proxy-manager
+name: Nginx Proxy Manager
+# The Compose file under "Quick Setup" in the project README.
+source: https://github.com/NginxProxyManager/nginx-proxy-manager/blob/89c43f564422a78bd0732046b636cbcd5e566b03/README.md#L62-L72
+readiness:
+  service: app
+  port: 81
+  path: /api/   # what the image's check-health script asks for (docker/rootfs/usr/bin/check-health)
+  status: 200
+release:
+  service: app
+  image: docker.io/jc21/nginx-proxy-manager
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream's quick setup, with the default SQLite database in ./data. Measured
+  before the first login, with no proxy hosts or certificates, so nothing is
+  being proxied.
+
+  ./data and ./letsencrypt are bind mounts inside the project dir, so Docker
+  volume figures do not include them.

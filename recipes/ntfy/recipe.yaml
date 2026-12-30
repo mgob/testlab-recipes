@@ -1,0 +1,27 @@
+slug: ntfy
+name: ntfy
+# The Compose example under "Docker" on the install page.
+source: https://github.com/binwiederhier/ntfy/blob/b8e7b1abbc3f44d5ec51aa44f9d373f344e6b25b/docs/install.md#L400-L421
+readiness:
+  service: ntfy
+  port: 80
+  path: /v1/health   # server/server.go; also what upstream's healthcheck calls
+  status: 200
+release:
+  service: ntfy
+  image: binwiederhier/ntfy
+  tag: latest
+changes:
+  - change: Wrote the image tag out as latest
+    reason: Upstream names no tag, which means latest; the release watcher needs a literal tag
+  - change: "Removed user: UID:GID"
+    reason: "A placeholder that upstream marks as optional; as written, the container would not start"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured with no server.yml, as in upstream's example, so ntfy runs on its
+  built-in defaults and keeps messages in memory. No clients are subscribed.
+
+  Upstream's healthcheck runs every 60 seconds and the harness waits for it to
+  pass, so it affects the startup time shown.

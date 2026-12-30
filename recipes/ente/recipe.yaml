@@ -1,0 +1,30 @@
+slug: ente
+name: Ente
+# compose.yaml and museum.yaml as written by the quickstart script, the
+# project's recommended way to try self-hosting (server/docs/quickstart.md).
+source: https://github.com/ente/ente/blob/3ab10441a14d6a05d98fc9b30828b3f1e7d0e932/server/quickstart.sh
+readiness:
+  service: museum
+  port: 8080
+  path: /ping     # server/cmd/museum/main.go; also what upstream's healthcheck calls
+  status: 200
+release:
+  service: museum
+  image: ghcr.io/ente/server
+  tag: latest
+changes:
+  - change: Filled in the passwords and keys the script generates with fixed fake values
+    reason: The script makes random ones on each install; fixed ones keep every run the same
+  - change: Replaced the ./museum.yaml bind mount with an inline config holding the same file
+    reason: The worker receives only compose.yaml and .env
+  - change: Wrote the image tags out as latest for the four images that name none
+    reason: No tag means latest; the release watcher needs a literal tag
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream's quickstart: the API server (museum), the web apps, PostgreSQL,
+  MinIO-compatible object storage, and a small relay (socat) that lets the
+  server reach the storage as localhost.
+
+  Measured with no accounts and no photos.

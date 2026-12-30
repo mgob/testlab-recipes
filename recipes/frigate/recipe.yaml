@@ -1,0 +1,29 @@
+slug: frigate
+name: Frigate
+# The starter file for amd64 machines in the getting started guide.
+source: https://github.com/blakeblackshear/frigate/blob/f6aaa602811be6287c765a5d410a53799dd292ed/docs/docs/guides/getting_started.md#L117-L132
+readiness:
+  service: frigate
+  port: 5000
+  path: /api/version   # what the image's own healthcheck asks for (docker/main/Dockerfile)
+  status: 200
+  timeout_s: 600
+release:
+  service: frigate
+  image: ghcr.io/blakeblackshear/frigate
+  tag: stable
+changes:
+  - change: "Published port 5000 on 127.0.0.1"
+    reason: "The worker checks readiness over plain HTTP, and port 8971 answers only HTTPS. Upstream's longer example lists port 5000 as optional"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured with no cameras: Frigate writes its own basic config on first start
+  and waits for one to be added. Each camera adds video decoding, object
+  detection and recording, so a real setup will use far more CPU, memory and
+  disk than shown here.
+
+  This is upstream's starter file, which passes no GPU or detector to the
+  container. The full example in the installation docs adds hardware devices
+  and a larger shared memory size, to be adjusted to the machine.

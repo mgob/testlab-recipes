@@ -1,0 +1,12 @@
+# Modified by Test Lab from https://github.com/docker-library/docs/blob/4924b5cccde0dd574fe4533760be9e972af8b67b/nginx/content.md#L81-L89
+# Upstream license: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  web:
+    image: nginx:latest@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7
+    volumes:
+     - ./templates:/etc/nginx/templates
+    ports:
+     - "8080:80"
+    environment:
+     - NGINX_HOST=foobar.com
+     - NGINX_PORT=80

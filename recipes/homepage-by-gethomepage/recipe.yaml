@@ -1,0 +1,26 @@
+slug: homepage-by-gethomepage
+name: Homepage by gethomepage
+# The first Compose example on the Docker install page.
+source: https://github.com/gethomepage/homepage/blob/1a8675fe932ed901f36aafdb2e69a927648db3ca/docs/installation/docker.md#L9-L19
+readiness:
+  service: homepage
+  port: 3000
+  path: /api/healthcheck   # what the image's own healthcheck calls (Dockerfile)
+  status: 200
+release:
+  service: homepage
+  image: ghcr.io/gethomepage/homepage
+  tag: latest
+changes:
+  - change: Wrote /path/to/config as ./config
+    reason: Upstream leaves this path for the reader to fill in
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  The config folder starts empty and Homepage fills it with its example files.
+  The Docker socket is mounted as upstream has it, but the example config does
+  not use it. Nobody opens the page during a run, so no widget data is loaded.
+
+  HOMEPAGE_ALLOWED_HOSTS keeps upstream's example value. The worker asks for
+  127.0.0.1:3000, which Homepage always allows.

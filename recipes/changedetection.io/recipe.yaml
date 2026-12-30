@@ -1,0 +1,26 @@
+slug: changedetection.io
+name: changedetection.io
+# docker-compose.yml in the project repository, the README's first Docker method.
+source: https://github.com/dgtlmoon/changedetection.io/blob/5d405fbb6175d2f514746047d817b951ba95d105/docker-compose.yml
+readiness:
+  service: changedetection
+  port: 5000
+  path: /      # the watch list; no password is set by default
+  status: 200
+release:
+  service: changedetection
+  image: ghcr.io/dgtlmoon/changedetection.io
+  tag: latest
+changes:
+  - change: Wrote the image tag out as latest
+    reason: Upstream names no tag, which means latest; the release watcher needs a literal tag
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  A new install comes with two example watches, Hacker News and the project's
+  own changelog (changedetectionio/store/__init__.py), so it fetches those
+  pages during the run. That is upstream's default and is kept.
+
+  The optional Chrome browser for pages that need JavaScript is commented out
+  upstream and is not included. It would add its own memory use.

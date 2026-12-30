@@ -1,0 +1,151 @@
+# Modified by Test Lab from https://github.com/ente/ente/blob/3ab10441a14d6a05d98fc9b30828b3f1e7d0e932/server/quickstart.sh
+# Upstream license: AGPL-3.0, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  museum:
+    image: ghcr.io/ente/server:latest@sha256:a6017ea58c2499bc0c5818d368093e1e8e68fcc8c261c6c49cdcc981a03996e4
+    ports:
+      - 8080:8080 # API
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./data:/data:ro
+    configs:
+      - source: museum_yaml
+        target: /museum.yaml
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/ping"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+  # Resolve "localhost:3200" in the museum container to the minio container.
+  socat:
+    image: alpine/socat:latest@sha256:c20bdf9720e300a0bf4995b28f795e45ff76ad1ad154a659e8e5f4e8e91e9ef6
+    network_mode: service:museum
+    depends_on: [museum]
+    command: "TCP-LISTEN:3200,fork,reuseaddr TCP:minio:3200"
+
+  web:
+    image: ghcr.io/ente/web:latest@sha256:9e3daeb32c14115d428d8cddb927250a24c438dd40ec0cdd5ee25d5374e136af
+    ports:
+      - 3000:3000 # Photos web app
+      # - 3001:3001 # Accounts
+      - 3002:3002 # Public albums
+      # - 3003:3003 # Auth
+      # - 3004:3004 # Cast
+      # - 3005:3005 # Share
+      # - 3006:3006 # Embed
+      # - 3008:3008 # Paste
+      # - 3009:3009 # Locker
+      # - 3010:3010 # Memories
+    # Set this to your custom museum URL, if any.
+    environment:
+      ENTE_API_ORIGIN: http://localhost:8080
+
+  postgres:
+    image: postgres:15@sha256:5d4ebd8c2a83b1322d09de54bbc5cf9aa452dad0437209204f6410603599b538
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: testlab-not-a-secret-postgres
+      POSTGRES_DB: ente_db
+    healthcheck:
+      test: pg_isready -q -d ente_db -U pguser
+      start_period: 40s
+      start_interval: 1s
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  minio:
+    image: pgsty/silo:latest@sha256:4689ceceda2aa0fd266c3c25036442a5c3af47abff78598a29c6df567c0942b8
+    ports:
+      - 3200:3200 # MinIO API
+      # Uncomment to enable the MinIO web UI.
+      # - 3201:3201
+    environment:
+      MINIO_ROOT_USER: minio-user-testlab
+      MINIO_ROOT_PASSWORD: testlab-not-a-secret-minio
+    command: server /data --address ":3200" --console-address ":3201"
+    volumes:
+      - minio-data:/data
+    post_start:
+      - command: |
+          sh -c '
+          while ! mc alias set h0 http://minio:3200 minio-user-testlab testlab-not-a-secret-minio 2>/dev/null
+          do
+            echo "Waiting for minio..."
+            sleep 0.5
+          done
+
+          cd /data
+
+          mc mb -p b2-eu-cen
+          mc mb -p wasabi-eu-central-2-v3
+          mc mb -p scw-eu-fr-v3
+          '
+
+volumes:
+  postgres-data:
+  minio-data:
+
+configs:
+  museum_yaml:
+    content: |
+      db:
+            host: postgres
+            port: 5432
+            name: ente_db
+            user: pguser
+            password: testlab-not-a-secret-postgres
+
+      s3:
+            # These defaults apply to all buckets and can be overridden per bucket.
+            # Set this to false for external buckets or buckets using SSL.
+            are_local_buckets: true
+            # Set this to false for subdomain-style URLs. Keep it true for MinIO with SSL.
+            use_path_style_urls: true
+            b2-eu-cen:
+               # Uncomment to override the defaults for this bucket.
+               # are_local_buckets: true
+               # use_path_style_urls: true
+               key: minio-user-testlab
+               secret: testlab-not-a-secret-minio
+               endpoint: localhost:3200
+               region: eu-central-2
+               bucket: b2-eu-cen
+            wasabi-eu-central-2-v3:
+               # are_local_buckets: true
+               # use_path_style_urls: true
+               key: minio-user-testlab
+               secret: testlab-not-a-secret-minio
+               endpoint: localhost:3200
+               region: eu-central-2
+               bucket: wasabi-eu-central-2-v3
+               compliance: false
+            scw-eu-fr-v3:
+               # are_local_buckets: true
+               # use_path_style_urls: true
+               key: minio-user-testlab
+               secret: testlab-not-a-secret-minio
+               endpoint: localhost:3200
+               region: eu-central-2
+               bucket: scw-eu-fr-v3
+
+      # Specify the base endpoints for various web apps you're running.
+      apps:
+          public-albums: http://localhost:3002
+          embed-albums: http://localhost:3006
+          photobook: http://localhost:3014
+          public-locker: http://localhost:3005
+          public-paste: http://localhost:3008
+          cast: http://localhost:3004
+          accounts: http://localhost:3001
+          public-memories: http://localhost:3010
+
+      key:
+            encryption: dGVzdGxhYi1ub3QtYS1zZWNyZXQtMDAwMDAwMDAwMDA=
+            hash: dGVzdGxhYi1ub3QtYS1zZWNyZXQtMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA==
+
+      jwt:
+            secret: dGVzdGxhYi1ub3QtYS1zZWNyZXQtMDAwMDAwMDAwMDA=

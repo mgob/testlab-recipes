@@ -1,0 +1,28 @@
+slug: hasura
+name: Hasura
+# The file the Docker quickstart downloads
+# (https://hasura.io/docs/2.0/getting-started/docker-simple/).
+source: https://github.com/hasura/graphql-engine/blob/15af404206c3243d4cd88feec1783775ed8425e5/install-manifests/docker-compose/docker-compose.yaml
+readiness:
+  service: graphql-engine
+  port: 8080
+  path: /healthz    # https://hasura.io/docs/2.0/api-reference/health/
+  status: 200
+release:
+  service: graphql-engine
+  image: hasura/graphql-engine
+  tag: v2.51.10
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/hasura/graphql-engine/master/install-manifests/docker-compose/docker-compose.yaml
+  pattern: 'hasura/graphql-engine:(v\d+\.\d+\.\d+)'
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream defaults kept: the GraphQL engine, PostgreSQL and the data connector
+  agent, a Java service for databases such as MySQL and Snowflake that is only
+  used when one is connected. The console and dev mode are on, as upstream's
+  file has them.
+
+  Measured with no tables tracked and no queries.

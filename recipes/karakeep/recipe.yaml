@@ -1,0 +1,32 @@
+slug: karakeep
+name: Karakeep
+# The file the Docker install page downloads
+# (docs/docs/02-installation/01-docker.md).
+source: https://github.com/karakeep-app/karakeep/blob/d4aec8deb0449111537bbe4cd77b961ac7274cfa/docker/docker-compose.yml
+readiness:
+  service: web
+  port: 3000
+  path: /api/health   # packages/api/routes/health.ts; also what the image's healthcheck calls
+  status: 200
+release:
+  service: web
+  image: ghcr.io/karakeep-app/karakeep
+  tag: release
+changes:
+  - change: Wrote the tag release in place of ${KARAKEEP_VERSION:-release}
+    reason: It is the value the install page sets, and the release watcher can only follow a literal tag
+  - change: Set NEXTAUTH_SECRET and MEILI_MASTER_KEY to fixed fake values
+    reason: The install page says to change the example strings
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+# The minimal .env from the install page, with the two secrets filled in.
+env:
+  KARAKEEP_VERSION: release
+  NEXTAUTH_SECRET: testlab-not-a-secret-00000000000
+  MEILI_MASTER_KEY: testlab-not-a-secret-11111111111
+  NEXTAUTH_URL: http://localhost:3000
+notes: |
+  Upstream defaults kept: Karakeep, a headless Chrome for saving pages, and
+  Meilisearch for search. Automatic tagging is off, because it needs an OpenAI
+  key or another AI provider. Measured with no users or bookmarks.

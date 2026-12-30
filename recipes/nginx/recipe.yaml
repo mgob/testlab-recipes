@@ -1,0 +1,27 @@
+slug: nginx
+name: NGINX
+# The compose.yaml example in the Docker Official Image documentation, whose
+# image the NGINX project maintains (github.com/nginx/docker-nginx).
+source: https://github.com/docker-library/docs/blob/4924b5cccde0dd574fe4533760be9e972af8b67b/nginx/content.md#L81-L89
+readiness:
+  service: web
+  port: 8080
+  path: /       # the welcome page of the image's default config
+  status: 200
+release:
+  service: web
+  image: nginx
+  tag: latest
+changes:
+  - change: "Put the example's web service under services:"
+    reason: Upstream shows the service on its own, which Compose does not accept as a whole file
+  - change: "Set the image to nginx:latest (upstream: a placeholder for the image name)"
+    reason: "The rendered page shows nginx with no tag, which means latest; the release watcher needs a literal tag"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  NGINX is measured with the default config in the image: it serves a static
+  welcome page. ./templates is empty, so the two NGINX_ variables from
+  upstream's example change nothing. There are no sites, certificates or
+  proxying, so a real setup will use more.
