@@ -1,0 +1,24 @@
+slug: archivebox
+name: ArchiveBox
+# What https://docker-compose.archivebox.io, the address in the README's quickstart, points to.
+source: https://github.com/ArchiveBox/ArchiveBox/blob/85c660c31cfe865007ec5d95d54a769362e5b871/docker-compose.yml
+readiness:
+  service: archivebox
+  port: 5797
+  path: /health/    # archivebox/core/urls.py; what the image's own healthcheck asks for
+  status: 200
+  timeout_s: 900    # the collection is created on first start
+release:
+  service: archivebox
+  image: archivebox/archivebox
+  tag: latest
+changes:
+  - change: "Replaced ${ARCHIVEBOX_IMAGE:-archivebox/archivebox:latest} with archivebox/archivebox:latest"
+    reason: The release watcher cannot follow a variable; this is the file's own default
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured before the first admin account is made and with nothing archived.
+  Saving a page starts Chrome and several other tools, so expect far more memory
+  while it works, and disk use that grows with every page.

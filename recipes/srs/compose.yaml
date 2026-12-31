@@ -1,0 +1,11 @@
+# Modified by Test Lab from https://github.com/ossrs/srs/blob/2917a806986a63a9860daa8a819293053cb77cb2/README.md?plain=1#L33-L34
+# Upstream license: MIT, see LICENSE.upstream. Every change is listed in recipe.yaml.
+services:
+  srs:
+    image: ossrs/srs:6@sha256:10c54cc25a5c2e81c3df6a9c9fc6a934c02e6d8970e0b6d55d903d82edd9db88
+    ports:
+      - 1935:1935
+      - 1985:1985
+      - 8080:8080
+      - 8000:8000/udp
+      - 10080:10080/udp

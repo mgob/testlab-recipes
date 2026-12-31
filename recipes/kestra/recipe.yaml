@@ -1,0 +1,24 @@
+slug: kestra
+name: Kestra
+# The file the Docker Compose install page (https://kestra.io/docs/installation/docker-compose) downloads.
+source: https://github.com/kestra-io/kestra/blob/e3ab348097aaca25a01c00102d764933880e09c3/docker-compose.yml
+readiness:
+  service: kestra
+  port: 8080
+  path: /api/v1/configs/login   # open without a login (webserver AuthenticationFilter.java)
+  status: 200
+  timeout_s: 900                # the Java server creates its database tables first
+release:
+  service: kestra
+  image: kestra/kestra
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+notes: |
+  Upstream's file: the standalone server, which runs every Kestra component in
+  one process, and PostgreSQL. The standard image has all plugins in it, which
+  is most of its size; upstream also publishes a much smaller one without them.
+
+  Measured before the first account is set up and with no flows.

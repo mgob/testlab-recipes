@@ -1,0 +1,48 @@
+slug: jitsi-meet
+name: Jitsi Meet
+# docker-compose.yml in the stable-11653 release, which the self-hosting guide
+# (https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker) downloads.
+source: https://github.com/jitsi/docker-jitsi-meet/blob/3735b8b77b18a939775a33925997a5c61e9e092c/docker-compose.yml
+readiness:
+  service: web
+  port: 8000
+  path: /          # the start page; the image serves it over plain HTTP too
+  status: 200
+release:
+  service: web
+  image: ghcr.io/jitsi/web
+  tag: stable-11653
+version_source:    # where the project names the version to install: the guide downloads this release
+  url: https://api.github.com/repos/jitsi/docker-jitsi-meet/releases/latest
+  pattern: '"tag_name":\s*"(stable-\d+)"'
+changes:
+  - change: "Replaced the variables in the image names with their defaults, ghcr.io/jitsi and stable-11653"
+    reason: An image pinned by digest cannot take its tag from a variable
+  - change: "Added a one-shot prepare service that creates the configuration directories, and made prosody, which the others wait for, wait for it"
+    reason: "The guide has the user run these mkdir and chmod commands by hand; without them the containers refuse to start. It exits before measurement"
+  - change: Set CONFIG to ./jitsi-meet-cfg instead of ~/.jitsi-meet-cfg
+    reason: The worker clears and measures only the project directory
+  - change: Set the six passwords to a fixed fake value
+    reason: Upstream's gen-passwords.sh makes random ones on each install; this one has the same length
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+# env.example of the same release, unchanged except for CONFIG and the passwords.
+env:
+  CONFIG: "./jitsi-meet-cfg"
+  HTTP_PORT: "8000"
+  HTTPS_PORT: "8443"
+  TZ: "UTC"
+  JICOFO_AUTH_PASSWORD: "testlabnotasecret000000000000000"
+  JVB_AUTH_PASSWORD: "testlabnotasecret000000000000000"
+  JIGASI_XMPP_PASSWORD: "testlabnotasecret000000000000000"
+  JIGASI_TRANSCRIBER_PASSWORD: "testlabnotasecret000000000000000"
+  JIBRI_RECORDER_PASSWORD: "testlabnotasecret000000000000000"
+  JIBRI_XMPP_PASSWORD: "testlabnotasecret000000000000000"
+notes: |
+  Upstream's default setup: the web frontend, the XMPP server (Prosody), the
+  conference manager (Jicofo) and the video bridge (JVB). Recording, telephone
+  dial-in and transcription are separate add-ons and not included.
+
+  Measured with no meeting in progress. CPU and bandwidth during calls, which
+  are its real cost, are not shown.

@@ -1,0 +1,21 @@
+slug: wiki.js
+name: Wiki.js
+# The full Docker Compose example in the install docs (https://docs.requarks.io/install/docker).
+source: https://github.com/requarks/wiki-docs/blob/c261b030af8d5d5e570920e7e34d8512c716bc8c/install/docker.md?plain=1#L144-L175
+readiness:
+  service: wiki
+  port: 80
+  path: /        # the setup wizard answers every path until setup is finished (server/setup.js)
+  status: 200
+release:
+  service: wiki
+  image: ghcr.io/requarks/wiki
+  tag: "2"
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+notes: |
+  Wiki.js with PostgreSQL, as in upstream's example. Measured before the setup
+  wizard, because that needs a person. Until it is finished only the wizard
+  runs, so a wiki in use will need more memory than shown here.

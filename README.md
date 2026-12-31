@@ -43,15 +43,19 @@ Names and trademarks belong to their owners, and no project here endorses this l
 | Recipe | Compose file's license |
 | --- | --- |
 | [Worker baseline (empty stack)](recipes/_baseline) | MIT, this lab's own |
+| [Actual](recipes/actual) | MIT |
 | [AdGuard Home](recipes/adguard-home) | not included: its documentation repository states no license |
 | [AnythingLLM](recipes/anythingllm) | MIT |
 | [Apache Airflow](recipes/apache-airflow) | Apache-2.0 |
 | [Apache Superset](recipes/apache-superset) | Apache-2.0 |
 | [Appsmith](recipes/appsmith) | Apache-2.0 |
 | [Appwrite](recipes/appwrite) | BSD-3-Clause |
+| [ArchiveBox](recipes/archivebox) | MIT |
+| [Budibase](recipes/budibase) | GPL-3.0 |
 | [Caddy](recipes/caddy) | MIT |
 | [changedetection.io](recipes/changedetection.io) | Apache-2.0 |
 | [Chatwoot](recipes/chatwoot) | MIT |
+| [Cloudreve](recipes/cloudreve) | not included: its Docker Compose repository states no license |
 | [code-server](recipes/code-server) | MIT |
 | [Directus](recipes/directus) | not included: its documentation repository states no license |
 | [drawDB](recipes/drawdb) | AGPL-3.0 |
@@ -68,7 +72,9 @@ Names and trademarks belong to their owners, and no project here endorses this l
 | [Immich](recipes/immich) | AGPL-3.0 |
 | [Infisical Community Edition](recipes/infisical-community-edition) | MIT |
 | [Jellyfin](recipes/jellyfin) | not included: its documentation is CC BY-ND 4.0, which rules out sharing an edited copy |
+| [Jitsi Meet](recipes/jitsi-meet) | Apache-2.0 |
 | [Karakeep](recipes/karakeep) | AGPL-3.0 |
+| [Kestra](recipes/kestra) | Apache-2.0 |
 | [Kong Gateway](recipes/kong) | Apache-2.0 |
 | [LobeHub](recipes/lobehub) | not included: its license needs a commercial agreement for distributing derivatives |
 | [LocalAI](recipes/localai) | MIT |
@@ -92,14 +98,18 @@ Names and trademarks belong to their owners, and no project here endorses this l
 | [Plane](recipes/plane) | AGPL-3.0 |
 | [Puter](recipes/puter) | AGPL-3.0 |
 | [Reactive Resume](recipes/reactive-resume) | MIT |
+| [Redash](recipes/redash) | BSD-2-Clause |
 | [Rocket.Chat](recipes/rocket.chat) | MIT |
 | [RSSHub](recipes/rsshub) | AGPL-3.0 |
 | [SiYuan](recipes/siyuan) | AGPL-3.0 |
+| [SRS](recipes/srs) | MIT |
 | [Stirling-PDF](recipes/stirling-pdf) | not included: its documentation repository states no license |
 | [Syncthing](recipes/syncthing) | MPL-2.0 |
 | [ToolJet](recipes/tooljet) | not included: the file is published without a license |
 | [Traefik](recipes/traefik) | MIT |
 | [TriliumNext Notes](recipes/triliumnext-notes) | AGPL-3.0 |
 | [Twenty](recipes/twenty) | AGPL-3.0 |
+| [Typesense](recipes/typesense) | not included: its documentation repository states no license |
 | [Umami](recipes/umami) | MIT |
 | [Vaultwarden](recipes/vaultwarden) | AGPL-3.0 |
+| [Wiki.js](recipes/wiki.js) | AGPL-3.0 |

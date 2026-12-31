@@ -1,0 +1,25 @@
+slug: typesense
+name: Typesense
+# The Docker Compose example in the install guide (https://typesense.org/docs/guide/install-typesense.html).
+source: https://github.com/typesense/typesense-website/blob/94a8999b85a9806643dcda8126147edf04423648/docs-site/content/guide/install-typesense.md?plain=1#L64-L72
+readiness:
+  service: typesense
+  port: 8108
+  path: /health    # https://typesense.org/docs/30.2/api/cluster-operations.html#health
+  status: 200
+release:
+  service: typesense
+  image: typesense/typesense
+  tag: "30.2"
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/typesense/typesense-website/master/typesenseVersions.json
+  pattern: '"typesenseLatestVersion":\s*"([\d.]+)"'
+changes:
+  - change: Wrote the version out as 30.2
+    reason: The page's source has a placeholder there, which the site fills in from typesenseVersions.json
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured with no collections. Typesense keeps its whole search index in
+  memory, so a real setup needs memory in proportion to its data.

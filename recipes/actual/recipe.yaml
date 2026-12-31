@@ -1,0 +1,20 @@
+slug: actual
+name: Actual
+# The Compose file the Docker install page (https://actualbudget.org/docs/install/docker) downloads.
+source: https://github.com/actualbudget/actual/blob/50436992c7a3cebabc1e4df4365b6daebf01dbfd/packages/sync-server/docker-compose.yml
+readiness:
+  service: actual_server
+  port: 5006
+  path: /health    # packages/sync-server/src/app.ts; what upstream's healthcheck asks for
+  status: 200
+release:
+  service: actual_server
+  image: docker.io/actualbudget/actual-server
+  tag: latest
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  Measured before the first password is set and with no budget file. The budget
+  itself is worked on in the browser; the server stores and syncs it.

@@ -1,0 +1,23 @@
+slug: srs
+name: SRS
+# The docker run command in the README, "Usage".
+source: https://github.com/ossrs/srs/blob/2917a806986a63a9860daa8a819293053cb77cb2/README.md?plain=1#L33-L34
+readiness:
+  service: srs
+  port: 1985
+  path: /api/v1/versions   # the HTTP API's version call
+  status: 200
+release:
+  service: srs
+  image: ossrs/srs
+  tag: "6"
+changes:
+  - change: Translated the README's docker run command to Compose
+    reason: "The worker runs Compose files. --rm and -it are left out: they only concern the terminal the command is typed in"
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
+needs: []
+notes: |
+  A live streaming server with the default configuration of its image. Measured
+  with nothing being published or watched, so CPU and bandwidth, which are its
+  real cost, are not shown.

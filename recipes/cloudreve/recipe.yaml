@@ -1,0 +1,27 @@
+slug: cloudreve
+name: Cloudreve
+# The repository that the Docker Compose install page has the user clone
+# (https://docs.cloudreve.org/en/overview/deploy/docker-compose).
+source: https://github.com/cloudreve/docker-compose/blob/4040b8ab75044c62808680299d0987b94a363786/docker-compose.yml
+readiness:
+  service: cloudreve
+  port: 5212
+  path: /api/v4/site/ping    # routers/router.go in cloudreve/cloudreve
+  status: 200
+release:
+  service: cloudreve
+  image: cloudreve/cloudreve
+  tag: v4
+version_source:    # where the project names the version to install
+  url: https://raw.githubusercontent.com/cloudreve/docker-compose/main/docker-compose.yml
+  pattern: 'cloudreve/cloudreve:(v[\d.]+)'
+changes:
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+notes: |
+  The Community edition with PostgreSQL and Redis. Upstream's .env.example sets
+  nothing for this edition, so there is no .env. The optional full-text search
+  add-on is not included.
+
+  Measured with no accounts and no files.

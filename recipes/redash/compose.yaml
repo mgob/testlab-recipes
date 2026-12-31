@@ -1,0 +1,77 @@
+# Modified by Test Lab from https://github.com/getredash/setup/blob/5190b9ed99cd6b8d6663ef1f74ffcf8eea309636/data/compose.yaml
+# Upstream license: BSD-2-Clause, see LICENSE.upstream. Every change is listed in recipe.yaml.
+x-redash-service: &redash-service
+  image: redash/redash:26.9.0@sha256:fced015dbdb8bf171cbffe73e7841c9331c088b0fbf9542427cf4e72daa7f3c3
+  depends_on:
+    postgres:
+      condition: service_started
+    redis:
+      condition: service_started
+    create_db:
+      condition: service_completed_successfully
+  env_file: .env
+  restart: always
+services:
+  create_db:
+    image: redash/redash:26.9.0@sha256:fced015dbdb8bf171cbffe73e7841c9331c088b0fbf9542427cf4e72daa7f3c3
+    command: create_db
+    depends_on:
+      - postgres
+      - redis
+    env_file: .env
+  server:
+    <<: *redash-service
+    command: server
+    ports:
+      - "5000:5000"
+    environment:
+      REDASH_WEB_WORKERS: 4
+  scheduler:
+    <<: *redash-service
+    command: scheduler
+    depends_on:
+      - server
+  scheduled_worker:
+    <<: *redash-service
+    command: worker
+    depends_on:
+      - server
+    environment:
+      QUEUES: "scheduled_queries,schemas"
+      WORKERS_COUNT: 1
+  adhoc_worker:
+    <<: *redash-service
+    command: worker
+    depends_on:
+      - server
+    environment:
+      QUEUES: "queries"
+      WORKERS_COUNT: 2
+  redis:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    restart: unless-stopped
+  postgres:
+    # [IMPORTANT]
+    # We intentionally fix the version to v17 to avoid automatic upgrade to v18 (or later).
+    # If you want to upgrade to v18, please refer to the official upgrade guide:
+    # https://github.com/pgautoupgrade/docker-pgautoupgrade#one-shot-mode
+    image: pgautoupgrade/pgautoupgrade:17-alpine@sha256:69af6006c593cf569cb574a786505b7550c86373ac4d1fc3a9240c6f87ae0ad0
+    env_file: .env
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+  nginx:
+    image: redash/nginx:latest@sha256:c8cc730a40c8b449262340cd0132694c5aeed98be6346f564e967affd6513ebf
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    links:
+      - server:redash
+    restart: always
+  worker:
+    <<: *redash-service
+    command: worker
+    environment:
+      QUEUES: "periodic,emails,default"
+      WORKERS_COUNT: 1

@@ -1,0 +1,65 @@
+slug: budibase
+name: Budibase
+# docker-compose.yaml, .env and litellm_config.yaml from hosting/, the files the
+# Docker Compose install page (https://docs.budibase.com/docs/docker-compose) uses.
+source: https://github.com/Budibase/budibase/blob/e4b578263f38608d0a20cb6e4bc14e16de9c2f17/hosting/docker-compose.yaml
+readiness:
+  service: proxy-service
+  port: 10000
+  path: /api/global/configs/checklist   # no login needed (packages/worker/src/api/index.ts); reads the database. /health is answered by the proxy alone
+  status: 200
+  timeout_s: 900
+release:
+  service: app-service
+  image: budibase/apps
+  tag: latest
+changes:
+  - change: Set the secrets that upstream's .env leaves blank to a fixed fake value
+    reason: The file tells the user to generate one for each; fixed ones keep every run the same
+  - change: Replaced the ./litellm_config.yaml bind mount with an inline config holding the same file
+    reason: The worker receives only compose.yaml and .env
+  - change: Wrote the image tags out as latest for the four images that name none
+    reason: No tag means latest; the release watcher needs a literal tag
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+# Every line of upstream's hosting/.env, unchanged except for the blank secrets.
+env:
+  MAIN_PORT: "10000"
+  API_ENCRYPTION_KEY: "testlabnotasecret00000000000000000000000000000000000000000000000"
+  JWT_SECRET: "testlabnotasecret00000000000000000000000000000000000000000000000"
+  MINIO_ACCESS_KEY: "budibase"
+  MINIO_SECRET_KEY: "testlabnotasecret00000000000000000000000000000000000000000000000"
+  COUCH_DB_PASSWORD: "testlabnotasecret00000000000000000000000000000000000000000000000"
+  COUCH_DB_USER: "budibase"
+  REDIS_PASSWORD: "testlabnotasecret00000000000000000000000000000000000000000000000"
+  REDIS_USERNAME: ""
+  INTERNAL_API_KEY: "testlabnotasecret00000000000000000000000000000000000000000000000"
+  LITELLM_MASTER_KEY: "testlabnotasecret00000000000000000000000000000000000000000000000"
+  LITELLM_SALT_KEY: "testlabnotasecret00000000000000000000000000000000000000000000000"
+  LITELLM_DB_PASSWORD: "testlabnotasecret00000000000000000000000000000000000000000000000"
+  APP_PORT: "4002"
+  WORKER_PORT: "4003"
+  MINIO_PORT: "4004"
+  COUCH_DB_PORT: "4005"
+  COUCH_DB_SQS_PORT: "4006"
+  REDIS_PORT: "6379"
+  BUDIBASE_ENVIRONMENT: "PRODUCTION"
+  SQL_MAX_ROWS: ""
+  LITELLM_PORT: "4000"
+  LITELLM_DB_NAME: "litellm"
+  LITELLM_DB_USER: "llmproxy"
+  PASSWORD_MIN_LENGTH: "12"
+  PASSWORD_MAX_LENGTH: "512"
+  PASSWORD_REGEX: ""
+  PASSWORD_REGEX_ERROR_MESSAGE: ""
+  BB_ADMIN_USER_EMAIL: ""
+  BB_ADMIN_USER_PASSWORD: ""
+  PLUGINS_DIR: ""
+  ROLLING_LOG_MAX_SIZE: ""
+notes: |
+  Everything upstream's file starts: the app and worker services, the proxy,
+  CouchDB, object storage, Redis, and LiteLLM with its own PostgreSQL. LiteLLM
+  connects Budibase to AI models and runs even when none is set up, as here.
+
+  Measured before the first admin account is made and with no apps.

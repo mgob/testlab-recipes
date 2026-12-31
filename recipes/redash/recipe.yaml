@@ -1,0 +1,44 @@
+slug: redash
+name: Redash
+# The file the setup script (setup.sh, https://redash.io/help/open-source/setup) downloads.
+source: https://github.com/getredash/setup/blob/5190b9ed99cd6b8d6663ef1f74ffcf8eea309636/data/compose.yaml
+readiness:
+  service: server
+  port: 5000
+  path: /ping      # redash/handlers/__init__.py: no login needed
+  status: 200
+  timeout_s: 600   # the database tables are created first
+release:
+  service: server
+  image: redash/redash
+  tag: "26.9.0"
+version_source:    # where the project names the version to install: setup.sh reads the same address
+  url: https://api.github.com/repos/getredash/redash/releases/latest
+  pattern: '"tag_name":\s*"v([\d.]+)"'
+changes:
+  - change: Replaced __TAG__ with 26.9.0
+    reason: The setup script fills in the latest release, which this was on 2026-12-30
+  - change: "Added a one-shot create_db service that runs create_db with the server's image and settings, and made the Redash services wait for it"
+    reason: "The setup script runs this command by hand (docker compose run --rm server create_db) before starting the services; the worker only runs docker compose up. It exits before measurement, and the containers that keep running have upstream's commands"
+  - change: Read the settings from .env instead of /opt/redash/env, with the script's values and fixed fake passwords and keys
+    reason: "The worker only gets compose.yaml and .env. The script makes random secrets on each install; these have the same length"
+  - change: Moved the database directory from /opt/redash/postgres-data to ./postgres-data
+    reason: The worker clears and measures only the project directory, so data in /opt would carry over from one run to the next
+  - change: Pinned images by digest
+    reason: "Reproducibility: the worker pulls exactly these images; the release watcher updates the pin"
+needs: []
+env:
+  PYTHONUNBUFFERED: "0"
+  REDASH_LOG_LEVEL: "INFO"
+  REDASH_REDIS_URL: "redis://redis:6379/0"
+  REDASH_COOKIE_SECRET: "testlab-not-a-secret-00000000000"
+  REDASH_SECRET_KEY: "testlab-not-a-secret-00000000000"
+  POSTGRES_PASSWORD: "testlab-not-a-secret-00000000000"
+  REDASH_DATABASE_URL: "postgresql://postgres:testlab-not-a-secret-00000000000@postgres/postgres"
+  REDASH_ENFORCE_CSRF: "true"
+  REDASH_GUNICORN_TIMEOUT: "60"
+notes: |
+  Everything upstream's file starts: the web server with four worker processes,
+  the scheduler, three queue workers, PostgreSQL, Redis and NGINX.
+
+  Measured before the first admin account is made, with no data sources.
