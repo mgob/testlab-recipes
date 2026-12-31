@@ -5,7 +5,7 @@ services:
         # two ways to enable Playwright:
         # * comment out marked lines, then use this image instead: diygod/rsshub:chromium-bundled
         # * (consumes more disk space and memory) leave everything unchanged
-        image: diygod/rsshub:latest@sha256:edc170b1eeb1f56f69c1409761369c0e3e01ce3e19f9e13d22f8bca3e86603e4 # or ghcr.io/diygod/rsshub
+        image: diygod/rsshub:latest@sha256:0ace41810793674cac4402ec8d0b776e340cfcef01354597767c96cedb841bd2 # or ghcr.io/diygod/rsshub
         restart: always
         ports:
             - '1200:1200'
