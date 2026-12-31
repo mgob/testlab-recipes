@@ -35,7 +35,7 @@ services:
     profiles: ["default"]
     container_name: hoppscotch-aio
     restart: unless-stopped
-    image: hoppscotch/hoppscotch:latest@sha256:a4d0b2292289cee5f182a0952e291df9705834b9124a0423361da5b1807fd3fd
+    image: hoppscotch/hoppscotch:latest@sha256:1c2b9177cad463f55f867a16b83c17612d70ff5bdbcf35292f15f7e50f0cfa3b
     env_file:
       - ./.env
     depends_on:
@@ -97,7 +97,7 @@ services:
   # Auto-migration service - handles database migrations automatically
   hoppscotch-migrate:
     profiles: ["default", "just-backend", "backend", "app", "admin"]
-    image: hoppscotch/hoppscotch-backend:latest@sha256:b64845d337150209dea1bdcac0235a1885a0a3043b963f8646bf36d549af92fe
+    image: hoppscotch/hoppscotch-backend:latest@sha256:34fd267d2f8704a3fbfc8fc1602043d1dc0d3fa737a360e033ee47056359aad4
     env_file:
       - ./.env
     depends_on:
