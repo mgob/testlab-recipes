@@ -166,7 +166,7 @@ services:
     # applies its CORS rules on every boot (put-bucket-cors is
     # idempotent). Without CORS, browser uploads to presigned URLs
     # fail the preflight check.
-    image: amazon/aws-cli:latest@sha256:6666d51cf623c206e4539b35bcedffa80114c2440a0322bf268921e7565b8ec9
+    image: amazon/aws-cli:latest@sha256:6162148aefc9176c2c8612bd0f6380fbf2ca50b8fe8d0c787a3ff63be155e83a
     container_name: puter-s3-init
     depends_on:
       s3:
