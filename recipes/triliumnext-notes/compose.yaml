@@ -6,7 +6,7 @@ services:
   trilium:
     # Optionally, replace `latest` with a version tag like `v0.90.3`
     # Using `latest` may cause unintended updates to the container
-    image: triliumnext/trilium:latest@sha256:c7552787839c7a4971d11680f414934115b352275dc4731822502fb88e0bdcbd
+    image: triliumnext/trilium:latest@sha256:83b16f3812faafed2989b801c7716e2c3746f6eaff51dc37cf0f6bfad5aa1ddc
     # Restart the container unless it was stopped by the user
     restart: unless-stopped
     ports:

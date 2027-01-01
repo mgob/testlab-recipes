@@ -3,7 +3,7 @@
 version: '3.8'
 services:
   anythingllm:
-    image: mintplexlabs/anythingllm:latest@sha256:912f0a41f0ab2967bb742d6c605d74356ce352e742476fb600d93d009f5e06b1
+    image: mintplexlabs/anythingllm:latest@sha256:97b0b329c7a8fbe8507e10f3b4ca2b3ff42533489271639dcfca8353bce62365
     container_name: anythingllm
     ports:
     - "3001:3001"
