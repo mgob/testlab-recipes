@@ -4,7 +4,7 @@ name: twenty
 
 services:
   server:
-    image: twentycrm/twenty:latest@sha256:a41e681d7ecc958840122b70c026d0e2708f82680a6c8ca509418a44cb585765
+    image: twentycrm/twenty:latest@sha256:06deaf91326da2e81a2fa8098f2a1f8c6deb7414be138276bbb1944df6e6f77b
     stop_grace_period: 120s
     volumes:
       - server-local-data:/app/packages/twenty-server/.local-storage
@@ -67,7 +67,7 @@ services:
     restart: always
 
   worker:
-    image: twentycrm/twenty:latest@sha256:a41e681d7ecc958840122b70c026d0e2708f82680a6c8ca509418a44cb585765
+    image: twentycrm/twenty:latest@sha256:06deaf91326da2e81a2fa8098f2a1f8c6deb7414be138276bbb1944df6e6f77b
     volumes:
       - server-local-data:/app/packages/twenty-server/.local-storage
     command: ["yarn", "worker:prod"]
