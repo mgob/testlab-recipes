@@ -12,6 +12,8 @@ release:
   image: docker.io/actualbudget/actual-server
   tag: latest
 changes:
+  - change: Commented out the empty environment key
+    reason: "Docker Compose refuses the file with it (environment must be a mapping). Upstream's comment there says to remove it when no option is set"
   - change: Pinned images by digest
     reason: "Reproducibility: the worker pulls exactly this image; the release watcher updates the pin"
 needs: []
